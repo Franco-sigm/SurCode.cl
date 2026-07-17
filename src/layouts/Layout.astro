@@ -12,7 +12,7 @@ interface Props {
 
 const { 
   title, 
-  description = "Expertos en desarrollo web de alto nivel y soluciones digitales a medida en Chile. Impulsamos tu negocio con tecnología del Nodo Austral.",
+  description = "Desarrollo de páginas web, aplicaciones y software a medida para empresas en Chile. Automatización con IA y cumplimiento de la Ley 21.719.",
   image = "/og-image.jpg" 
 } = Astro.props;
 
@@ -47,6 +47,8 @@ const isContactPage = Astro.url.pathname.replace(/\/$/, '') === '/contacto';
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
     <meta name="robots" content="index, follow" />
+    <meta name="geo.region" content="CL" />
+    <meta name="geo.placename" content="Santiago, Chile" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
@@ -65,7 +67,9 @@ const isContactPage = Astro.url.pathname.replace(/\/$/, '') === '/contacto';
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
         "name": "SurCode",
-        "description": "Fábrica de software en Chile: desarrollo a medida, automatización e integraciones con IA controlada y cumplimiento de la Ley 21.719 de protección de datos.",
+        "alternateName": "SurCode Chile — Desarrollo de páginas web y aplicaciones",
+        "slogan": "Desarrollo de software",
+        "description": "Fábrica de software en Chile: desarrollo de páginas web, aplicaciones y software a medida, automatización con IA y cumplimiento de la Ley 21.719 de protección de datos.",
         "image": "https://surcode.cl/android-chrome-512x512.png",
         "logo": "https://surcode.cl/android-chrome-512x512.png",
         "@id": "https://surcode.cl",
@@ -77,12 +81,51 @@ const isContactPage = Astro.url.pathname.replace(/\/$/, '') === '/contacto';
           "name": "Chile"
         },
         "knowsAbout": [
+          "Desarrollo de páginas web",
+          "Desarrollo de aplicaciones web y móviles",
           "Desarrollo de software a medida",
           "Automatización con inteligencia artificial",
           "Integraciones de sistemas",
-          "Ley 21.719 de Protección de Datos Personales",
-          "Desarrollo web"
+          "Ley 21.719 de Protección de Datos Personales"
         ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Servicios de desarrollo de software",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Desarrollo de páginas web en Chile",
+                "description": "Páginas web profesionales, landing pages y sitios corporativos rápidos y optimizados para Google."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Desarrollo de aplicaciones en Chile",
+                "description": "Aplicaciones web y móviles a medida: sistemas de gestión, portales y plataformas para empresas."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Software a medida y automatización con IA",
+                "description": "Automatización de procesos e integraciones con inteligencia artificial controlada."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Cumplimiento Ley 21.719",
+                "description": "Software y asesoría para cumplir la Ley de Protección de Datos Personales de Chile."
+              }
+            }
+          ]
+        },
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Santiago",

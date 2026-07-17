@@ -3,18 +3,43 @@ interface Props {
   href?: string;
   /** Tamaño del wordmark "surcode" */
   wordClass?: string;
+  /** Mostrar el emblema circular de marca junto al wordmark */
+  icon?: boolean;
+  /** Tamaño del emblema */
+  iconClass?: string;
+  /** Bajada opcional bajo el wordmark (p. ej. "Desarrollo de software"). Solo se muestra si se pasa. */
+  tagline?: string;
 }
 
 const {
   href = "#inicio",
   wordClass = "text-xl",
+  icon = false,
+  iconClass = "h-8",
+  tagline,
 } = Astro.props;
 ---
 
-<a href={href} class="flex items-center group select-none" aria-label="surcode - inicio">
-  <span class={`logo-word relative font-black -tracking-[0.04em] lowercase leading-none group-hover:scale-105 transition-transform duration-300 ${wordClass}`}>
-    <span class="text-white">s</span><span class="text-[#62d84e]">u</span><span class="text-white">rcode</span>
-    <span class="absolute -top-0.5 -right-2.5 text-[0.4em] font-bold text-white/70 align-super">®</span>
+<a href={href} class="flex items-center gap-1.5 group select-none" aria-label="surcode - inicio">
+  {icon && (
+    <img
+      src="/brand/surcode-emblem.webp"
+      alt=""
+      width="244"
+      height="256"
+      loading="eager"
+      decoding="async"
+      class={`${iconClass} w-auto shrink-0 group-hover:scale-105 transition-transform duration-300 drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]`}
+    />
+  )}
+  <span class="flex flex-col items-start leading-none">
+    <span class={`logo-word relative font-black -tracking-[0.04em] lowercase group-hover:scale-105 origin-left transition-transform duration-300 ${wordClass}`}>
+      <span class="text-white">s</span><span class="text-[#62d84e]">u</span><span class="text-white">rcode</span>
+      <span class="absolute -top-0.5 -right-2.5 text-[0.4em] font-bold text-white/70 align-super">®</span>
+    </span>
+    {tagline && (
+      <span class="logo-tagline mt-1 text-[10px] font-medium tracking-[0.04em] text-slate-400 whitespace-nowrap">{tagline}</span>
+    )}
   </span>
 </a>
 

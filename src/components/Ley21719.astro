@@ -25,94 +25,157 @@ const PLATAFORMA_URL = "#contacto";
 
   <div class="container mx-auto px-6 relative z-10">
 
-    <!-- Hero de dos columnas -->
-    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-
-      <!-- Columna izquierda: texto -->
-      <div>
-        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-400/40 bg-amber-400/10 text-amber-300 text-xs font-bold uppercase tracking-widest mb-6">
-          <span class="relative flex h-2 w-2">
-            <span class="absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75 animate-ping"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
-          </span>
-          Nueva Ley · Vigencia 1 dic 2026
-        </span>
-
-        <h2 class="font-sn text-3xl md:text-4xl lg:text-5xl font-extrabold -tracking-[0.02em] leading-[1.05] mb-6">
-          
-          <span class="block text-white"> Cumplir la Ley 21.719 sin frenar tu negocio.</span>
+    <!-- Encabezado: título + acciones (estilo "What's new now") -->
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+      <div class="max-w-2xl">
+        <h2 class="font-sn text-3xl md:text-4xl lg:text-5xl font-extrabold -tracking-[0.02em] leading-[1.05] text-white">
+          Cumplir la Ley 21.719<br class="hidden md:block" /> sin frenar tu negocio
         </h2>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href="/contacto"
+           class="inline-flex items-center justify-center px-6 h-12 rounded-full bg-[#62d84e] text-[#04101f] font-bold text-sm transition-all hover:bg-[#74e85f] hover:scale-105 shadow-[0_10px_30px_rgba(98,216,78,0.3)]">
+          Diagnóstico gratis
+        </a>
+        <a href={PLATAFORMA_URL}
+           class="inline-flex items-center justify-center px-6 h-12 rounded-full border-2 border-[#62d84e] text-white font-bold text-sm transition-all hover:bg-[#62d84e]/10">
+          Conoce la plataforma
+        </a>
+      </div>
+    </div>
 
-        <p class="text-slate-300/90 text-base md:text-lg leading-relaxed max-w-xl mb-10">
-          La nueva Ley de Protección de Datos obliga a toda empresa que maneje datos de clientes —ventas, salud,
-          finanzas, RRHH— sin importar su tamaño. En SurCode construimos el software que te deja en regla
-          <span class="text-white font-semibold">antes de la fiscalización</span>.
-        </p>
+    <!-- Grilla editorial: tarjeta destacada (izq) + tarjetas apiladas (der) -->
+    <div class="grid lg:grid-cols-2 lg:grid-rows-2 gap-6">
 
-        <div class="flex justify-center">
-          <a href={PLATAFORMA_URL}
-             class="group inline-flex items-center gap-2 text-white font-bold text-sm hover:text-[#62d84e] transition-colors">
-            Conoce nuestra plataforma
+      <!-- Tarjeta destacada: el contador como gancho.
+           El frame redondeado queda fijo; solo el interior (.ley-inner) hace zoom al hover. -->
+      <article class="ley-feature group relative lg:row-span-2 rounded-3xl overflow-hidden border border-white/10 shadow-2xl min-h-[440px]">
+        <!-- Interior: TODO el contenido vive aquí y escala como una sola pieza -->
+        <div class="ley-inner absolute inset-0 flex flex-col justify-between">
+          <!-- Fondo particular: violeta diagonal + brillo de esquina -->
+          <div class="absolute inset-0 bg-gradient-to-br from-[#1b1147] via-[#3a1d7a] to-[#7c3aed]"></div>
+          <div class="absolute -top-24 -right-24 w-96 h-96 bg-[#c084fc]/40 blur-[120px] rounded-full pointer-events-none"></div>
+          <div class="absolute -bottom-28 -left-24 w-96 h-96 bg-[#1e1b4b]/70 blur-[120px] rounded-full pointer-events-none"></div>
+          <div class="absolute inset-0 opacity-[0.10]"
+               style="background-image: repeating-radial-gradient(circle at center, transparent 0, transparent 38px, #a78bfa 39px, #a78bfa 40px);"></div>
+
+          <!-- Estrella de marca: gancho visual flotante -->
+          <span class="ley-star absolute top-7 right-8 w-16 md:w-20 z-20 pointer-events-none select-none block" aria-hidden="true">
+            <svg viewBox="-8 -8 116 116" class="w-full h-full overflow-visible">
+              <defs>
+                <linearGradient id="leyStarFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#84ef67"/>
+                  <stop offset="0.5" stop-color="#62d84e"/>
+                  <stop offset="1" stop-color="#3aab2b"/>
+                </linearGradient>
+              </defs>
+              <path d="M50,7 L61.76,35.82 L92.8,38.1 L69.02,58.18 L76.45,88.4 L50,72 L23.55,88.4 L30.98,58.18 L7.2,38.1 L38.24,35.82 Z"
+                    fill="url(#leyStarFill)" stroke="#2f7d1f" stroke-width="5.5" stroke-linejoin="round"/>
+            </svg>
+          </span>
+
+          <div class="relative z-20 p-8 md:p-10">
+            <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#84ef67]">Cuenta regresiva</span>
+            <p class="font-sn text-2xl md:text-3xl font-extrabold -tracking-[0.02em] leading-tight mt-3 max-w-sm">
+              <span class="text-white">Protege los datos.</span><br>
+              <span class="text-[#84ef67]">Evita las multas.</span>
+            </p>
+          </div>
+
+          <div class="relative z-20 p-8 md:p-10 pt-0">
+            <p class="text-[11px] uppercase tracking-widest text-violet-200/90 font-bold mb-3">Plazo para estar en regla</p>
+            <div id="ley-countdown" class="flex items-end gap-3 text-white" data-deadline="2026-12-01T00:00:00-03:00" data-start="2024-12-13T00:00:00-03:00">
+              <div><span data-unit="dias" class="block text-5xl md:text-6xl font-black tabular-nums leading-none">—</span><span class="text-[10px] uppercase tracking-widest text-violet-200/70">días</span></div>
+              <span class="text-3xl font-black text-violet-300/50 pb-3">:</span>
+              <div><span data-unit="horas" class="block text-5xl md:text-6xl font-black tabular-nums leading-none">—</span><span class="text-[10px] uppercase tracking-widest text-violet-200/70">hrs</span></div>
+              <span class="text-3xl font-black text-violet-300/50 pb-3">:</span>
+              <div><span data-unit="min" class="block text-5xl md:text-6xl font-black tabular-nums leading-none">—</span><span class="text-[10px] uppercase tracking-widest text-violet-200/70">min</span></div>
+            </div>
+            <div class="mt-5 flex items-center gap-3">
+              <div class="flex-1 h-2 rounded-full bg-white/15 overflow-hidden">
+                <div id="ley-progress" class="h-full bg-gradient-to-r from-[#3aab2b] to-[#84ef67] transition-[width] duration-1000" style="width:0%"></div>
+              </div>
+              <span id="ley-progress-label" class="text-xs font-bold text-[#84ef67] tabular-nums">0%</span>
+            </div>
+            <p class="text-violet-200/70 text-xs mt-2">Vigencia: 1 de diciembre de 2026</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tarjeta: a quién aplica -->
+      <article class="group relative rounded-3xl overflow-hidden border border-white/10 bg-[#0a1322]/80 min-h-[210px] flex flex-col sm:flex-row transition-colors duration-300 hover:border-[#62d84e]/40">
+        <!-- Panel visual (zoom interior al hover) -->
+        <div class="relative sm:w-[38%] min-h-[150px] sm:min-h-0 shrink-0 overflow-hidden">
+          <div class="ley-mini-inner absolute inset-0">
+            <div class="absolute inset-0 bg-gradient-to-br from-[#123a7a] via-[#3a1d7a] to-[#7c3aed]"></div>
+            <div class="absolute -top-8 -right-8 w-32 h-32 bg-[#c084fc]/40 blur-[60px] rounded-full"></div>
+            <!-- Ícono: personas / base de clientes -->
+            <svg class="absolute inset-0 m-auto w-16 h-16 text-white/85 drop-shadow-lg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+            </svg>
+            <!-- Estrella de marca en miniatura (guiño al referente) -->
+            <svg viewBox="-8 -8 116 116" class="absolute bottom-3 right-3 w-7 h-7 opacity-90" aria-hidden="true">
+              <path d="M50,7 L61.76,35.82 L92.8,38.1 L69.02,58.18 L76.45,88.4 L50,72 L23.55,88.4 L30.98,58.18 L7.2,38.1 L38.24,35.82 Z"
+                    fill="#62d84e" stroke="#2f7d1f" stroke-width="5.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <!-- Texto -->
+        <div class="flex-1 p-7 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">A quién aplica</span>
+            <h3 class="font-sn text-lg md:text-xl font-extrabold -tracking-[0.01em] text-white leading-tight mt-2.5">
+              ¿Manejas datos de clientes? Entonces te aplica.
+            </h3>
+            <p class="text-slate-300/80 text-sm leading-relaxed mt-2.5">
+              Da igual el tamaño: ventas, salud, finanzas o RRHH. Si guardas nombres, RUT o correos, la ley te obliga.
+            </p>
+          </div>
+          <a href="/contacto" class="mt-4 inline-flex items-center gap-2 text-white font-bold text-sm group-hover:text-[#62d84e] transition-colors">
+            Habla con nosotros
             <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
             </svg>
           </a>
         </div>
-      </div>
+      </article>
 
-      <!-- Columna derecha: panel visual -->
-      <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl min-h-[480px]">
-        <!-- Fondo degradado del panel -->
-        <div class="absolute inset-0 bg-gradient-to-br from-[#0c2a22] via-[#0a2640] to-[#142a63]"></div>
-        <div class="absolute inset-0 opacity-[0.12]"
-             style="background-image: repeating-radial-gradient(circle at center, transparent 0, transparent 38px, #334155 39px, #334155 40px);"></div>
-        <!-- Glow verde decorativo -->
-        <div class="absolute -bottom-16 -right-10 w-72 h-72 bg-[#62d84e]/25 blur-[110px] rounded-full"></div>
-
-        <!-- Ejecutiva (avatar circular) en la esquina inferior derecha -->
-        <img src="/ejecutiva-circulo.webp" alt="Ejecutiva supervisando el cumplimiento de datos"
-             class="absolute bottom-5 right-5 w-32 sm:w-40 md:w-44 aspect-square rounded-full object-cover ring-2 ring-white/20 shadow-2xl z-20 select-none pointer-events-none"
-             loading="lazy" decoding="async" width="900" height="900" />
-
-        <!-- Estrella verde brillante: hace "pop" desde el centro al cargar -->
-        <div class="ley-star absolute bottom-6 left-6 w-24 sm:w-28 md:w-32 z-20 pointer-events-none select-none" aria-hidden="true">
-          <svg viewBox="-8 -8 116 116" class="w-full h-full overflow-visible">
-            <defs>
-              <linearGradient id="leyStarFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#84ef67"/>
-                <stop offset="0.5" stop-color="#62d84e"/>
-                <stop offset="1" stop-color="#3aab2b"/>
-              </linearGradient>
-            </defs>
-            <path d="M50,7 L61.76,35.82 L92.8,38.1 L69.02,58.18 L76.45,88.4 L50,72 L23.55,88.4 L30.98,58.18 L7.2,38.1 L38.24,35.82 Z"
-                  fill="url(#leyStarFill)" stroke="#2f7d1f" stroke-width="5.5" stroke-linejoin="round"/>
-          </svg>
-        </div>
-
-        <!-- Contenido superpuesto -->
-        <div class="relative z-20 p-8 md:p-10">
-          <p class="font-sn text-3xl md:text-4xl font-extrabold -tracking-[0.02em] leading-tight mb-6">
-            <span class="text-[#62d84e]">Protege los datos.</span><br>
-            <span class="text-white">Evita las multas.</span>
-          </p>
-
-          <!-- Contador integrado -->
-          <p class="text-xs uppercase tracking-widest text-[#62d84e] font-bold mb-2">Plazo para estar en regla</p>
-          <div id="ley-countdown" class="flex items-end gap-2.5 text-white mb-1" data-deadline="2026-12-01T00:00:00-03:00" data-start="2024-12-13T00:00:00-03:00">
-            <div><span data-unit="dias" class="block text-3xl md:text-4xl font-black tabular-nums leading-none">—</span><span class="text-[10px] uppercase tracking-widest text-slate-400">días</span></div>
-            <span class="text-xl font-black text-slate-500 pb-2.5">:</span>
-            <div><span data-unit="horas" class="block text-3xl md:text-4xl font-black tabular-nums leading-none">—</span><span class="text-[10px] uppercase tracking-widest text-slate-400">hrs</span></div>
-            <span class="text-xl font-black text-slate-500 pb-2.5">:</span>
-            <div><span data-unit="min" class="block text-3xl md:text-4xl font-black tabular-nums leading-none">—</span><span class="text-[10px] uppercase tracking-widest text-slate-400">min</span></div>
+      <!-- Tarjeta: sanciones -->
+      <article class="group relative rounded-3xl overflow-hidden border border-white/10 bg-[#0a1322]/80 min-h-[210px] flex flex-col sm:flex-row transition-colors duration-300 hover:border-amber-400/40">
+        <!-- Panel visual (zoom interior al hover) -->
+        <div class="relative sm:w-[38%] min-h-[150px] sm:min-h-0 shrink-0 overflow-hidden">
+          <div class="ley-mini-inner absolute inset-0">
+            <div class="absolute inset-0 bg-gradient-to-br from-[#1b1147] via-[#3a1d7a] to-[#6d28d9]"></div>
+            <div class="absolute -bottom-8 -left-8 w-32 h-32 bg-[#f59e0b]/25 blur-[60px] rounded-full"></div>
+            <!-- Ícono: balanza de la justicia -->
+            <svg class="absolute inset-0 m-auto w-16 h-16 text-white/85 drop-shadow-lg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z" />
+            </svg>
+            <svg viewBox="-8 -8 116 116" class="absolute bottom-3 right-3 w-7 h-7 opacity-90" aria-hidden="true">
+              <path d="M50,7 L61.76,35.82 L92.8,38.1 L69.02,58.18 L76.45,88.4 L50,72 L23.55,88.4 L30.98,58.18 L7.2,38.1 L38.24,35.82 Z"
+                    fill="#62d84e" stroke="#2f7d1f" stroke-width="5.5" stroke-linejoin="round"/>
+            </svg>
           </div>
-          <p class="text-slate-400 text-xs">hasta el 1 de diciembre de 2026</p>
         </div>
-
-        <!-- Barra de progreso verde (se llena según el tiempo transcurrido) -->
-        <div class="absolute bottom-0 inset-x-0 h-1.5 bg-white/10 z-30">
-          <div id="ley-progress" class="h-full bg-[#62d84e] transition-[width] duration-1000" style="width:0%"></div>
+        <!-- Texto -->
+        <div class="flex-1 p-7 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300/80">Sanciones</span>
+            <h3 class="font-sn text-lg md:text-xl font-extrabold -tracking-[0.01em] text-white leading-tight mt-2.5">
+              Multas de hasta 20.000 UTM o 4% de tus ventas.
+            </h3>
+            <p class="text-slate-300/80 text-sm leading-relaxed mt-2.5">
+              La Agencia (APDP) ya puede fiscalizar y sancionar. Mejor llegar en regla que pagar la cuenta.
+            </p>
+          </div>
+          <button type="button" data-ley-toggle class="mt-4 inline-flex items-center gap-2 text-white font-bold text-sm group-hover:text-amber-300 transition-colors self-start">
+            ¿Qué exige la ley?
+            <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
         </div>
-      </div>
+      </article>
 
     </div>
 
@@ -175,6 +238,7 @@ const PLATAFORMA_URL = "#contacto";
     const deadline = new Date(el.dataset.deadline || '2026-12-01T00:00:00-03:00').getTime();
     const start = new Date(el.dataset.start || '2024-12-13T00:00:00-03:00').getTime();
     const progress = document.getElementById('ley-progress');
+    const progressLabel = document.getElementById('ley-progress-label');
     const set = (unit: string, val: number) => {
       const node = el.querySelector(`[data-unit="${unit}"]`);
       if (node) node.textContent = String(val).padStart(2, '0');
@@ -185,15 +249,17 @@ const PLATAFORMA_URL = "#contacto";
       if (diff <= 0) {
         set('dias', 0); set('horas', 0); set('min', 0);
         if (progress) progress.style.width = '100%';
+        if (progressLabel) progressLabel.textContent = '100%';
         return;
       }
       const dias = Math.floor(diff / 86400000);
       const horas = Math.floor((diff % 86400000) / 3600000);
       const min = Math.floor((diff % 3600000) / 60000);
       set('dias', dias); set('horas', horas); set('min', min);
-      if (progress) {
+      if (progress || progressLabel) {
         const pct = Math.min(100, Math.max(0, ((now - start) / (deadline - start)) * 100));
-        progress.style.width = pct.toFixed(1) + '%';
+        if (progress) progress.style.width = pct.toFixed(1) + '%';
+        if (progressLabel) progressLabel.textContent = Math.round(pct) + '%';
       }
     };
     tick();
@@ -209,12 +275,46 @@ const PLATAFORMA_URL = "#contacto";
     saberBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     chevron?.classList.toggle('rotate-180', open);
   });
+
+  // Botón "¿Qué exige la ley?" (tarjeta de sanciones): abre el panel y baja hasta él
+  document.querySelectorAll('[data-ley-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!panel) return;
+      panel.classList.add('open');
+      saberBtn?.setAttribute('aria-expanded', 'true');
+      chevron?.classList.add('rotate-180');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
 </script>
 
 <style>
   .font-sn { font-family: 'Poppins', 'Geist', system-ui, sans-serif; }
   /* Acordeón: anima la altura de 0fr a 1fr sin saltos */
   .ley-panel.open { grid-template-rows: 1fr; }
+
+  /* Tarjeta destacada: el frame queda fijo y solo el interior hace zoom al hover
+     (recortado por el borde redondeado, igual que el card de referencia). */
+  .ley-inner {
+    transform-origin: center;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+  .ley-feature:hover .ley-inner { transform: scale(1.05); }
+
+  /* Paneles visuales de las tarjetas pequeñas: mismo zoom interior */
+  .ley-mini-inner {
+    transform-origin: center;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+  .group:hover .ley-mini-inner { transform: scale(1.08); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ley-inner, .ley-mini-inner { transition: none; }
+    .ley-feature:hover .ley-inner,
+    .group:hover .ley-mini-inner { transform: none; }
+  }
 
   /* Glows del fondo flotando suavemente (igual que el Hero) */
   @keyframes float-a {

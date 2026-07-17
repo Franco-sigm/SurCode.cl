@@ -28,7 +28,7 @@ const services = [
   {
     id: "shield", tab: "Paginas web ",
     subtitle: "Dale Cara a tu Negocio en Internet",
-    title: "Páginas Web Corporativas y portafolios para pofesionales",
+    title: "Páginas Web Corporativas y portafolios para profesionales",
     description: "Auditamos y blindamos tu infraestructura para mantener tus datos seguros, íntegros y siempre disponibles.",
     features: ["Pagina web corporativa", "Portafolio para profesionales", "Diseño moderno y responsivo", "Optimización SEO"],
     icon: "🛡️",
@@ -178,6 +178,10 @@ const items = services.map((s) => ({
 
   <!-- Menú (overlay por encima de la figura) -->
   <div class="relative z-20 pt-8 px-3 sm:px-4 lg:px-6">
+    <!-- H2 semántico de la sección: discreto (estilo eyebrow), con las keywords del rubro -->
+    <h2 class="text-center text-[11px] font-bold uppercase tracking-[0.3em] text-[#62d84e] mb-4">
+      Desarrollo de páginas web, aplicaciones y software a medida
+    </h2>
     <div class="svc-tablist relative flex w-full p-2 rounded-full bg-[#091627]/75 border border-white/10 shadow-2xl"
          role="tablist" aria-label="Servicios de SurCode">
       <span class="svc-indicator absolute top-2 bottom-2 left-0 rounded-full bg-white shadow-lg" aria-hidden="true"></span>
