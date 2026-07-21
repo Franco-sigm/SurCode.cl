@@ -17,46 +17,46 @@ function listImages(dir: string): string[] {
 
 const services = [
   {
-    id: "shield", tab: "Paginas web ",
-    subtitle: "Dale Cara a tu Negocio en Internet",
-    title: "Páginas Web Corporativas y portafolios para profesionales",
-    description: "Desarrollamos la pagina web que necesita tu negocio.",
-    features: ["Hosting y diminio gratis 1 año", "Pagina web corporativa", "Portafolio para profesionales", "Diseño moderno y responsivo", "Optimización SEO"],
+    id: "shield", tab: "Páginas web",
+    subtitle: "Presencia profesional en internet",
+    title: "Páginas web para empresas y profesionales en Chile",
+    description: "Diseñamos y desarrollamos tu sitio corporativo o portafolio: rápido, adaptado al celular y preparado para que tus clientes te encuentren en Google.",
+    features: ["Sitio corporativo o portafolio", "Diseño responsivo para celular", "Optimización SEO para Google", "Formulario de contacto y WhatsApp", "Hosting y dominio gratis el primer año"],
     icon: "🛡️",
     imageDir: "servicios/shield",
   },
   {
-    id: "dashboard", tab: "Aplicaciones de Gestion",
-    subtitle: "Desarrollo de software a tu medida",
-    title: "Sistemas de Gestión Empresarial",
-    description: "Desarrollamos software de gestión hecho a tu medida para centralizar, ordenar y optimizar todas tus operaciones.",
-    features: ["Gestión de inventario","Administracion de personal", "Paneles de control y reportes", "Roles y permisos de usuario", "Hosting y dominio gratis 1 año"],
+    id: "dashboard", tab: "Aplicaciones de gestión",
+    subtitle: "Ordena y automatiza tu operación",
+    title: "Aplicaciones de gestión y software a medida",
+    description: "Construimos el sistema que tu empresa necesita para centralizar la información, controlar cada proceso y tomar decisiones con datos reales.",
+    features: ["Control de inventario y stock", "Administración de personal", "Paneles de control y reportes", "Roles y permisos por usuario", "Hosting y dominio gratis el primer año"],
     icon: "📊",
     imageDir: "servicios/dashboard",
   },
   {
     id: "ecommerce", tab: "E-commerce",
-    subtitle: "Tu tienda lista para vender",
-    title: "Tiendas Online (E-commerce)",
-    description: "Creamos tiendas online potentes y seguras para que vendas tus productos de forma masiva y sin complicaciones.",
-    features: ["Carrito y gestión de inventario", "Pagos seguros", "Experiencia de usuario fluida", "Hosting y dominio gratis 1 año"],
+    subtitle: "Vende por internet sin fricción",
+    title: "Tiendas online (e-commerce) para vender en Chile",
+    description: "Creamos tu tienda online con catálogo, pagos e inventario integrados, para que vendas las 24 horas sin depender solo de las redes sociales.",
+    features: ["Catálogo, carrito y checkout", "Pagos en línea seguros", "Control de inventario y pedidos", "Panel para administrar tus ventas", "Hosting y dominio gratis el primer año"],
     icon: "🛍️",
     imageDir: "servicios/ecommerce",
   },
   {
     id: "ai", tab: "IA",
-    subtitle: "Lleva tu negocio a la vanguardia",
-    title: "Integraciones de Inteligencia Artificial",
-    description: "Conectamos modelos de IA a tus procesos: chatbots, agentes y análisis inteligente que trabajan por ti las 24 horas.",
-    features: ["Chatbots y asistentes con IA","Procesamiento de documentos", "Automatización inteligente de tareas", ],
+    subtitle: "Tecnología que trabaja por ti",
+    title: "Integraciones de inteligencia artificial",
+    description: "Conectamos modelos de IA a tus procesos para responder consultas, procesar documentos y resolver tareas repetitivas las 24 horas del día.",
+    features: ["Chatbots y asistentes con IA", "Procesamiento de documentos", "Automatización inteligente de tareas"],
     icon: "🤖",
     imageDir: "servicios/ai",
   },
    {
     id: "automation", tab: "Automatización",
-    subtitle: "Recupera tu tiempo, elimina lo repetitivo",
-    title: "Automatizaciones a Medida",
-    description: "Diseñamos flujos que ejecutan tus tareas manuales de forma automática, conectando tus herramientas para que tu negocio funcione solo.",
+    subtitle: "Recupera el tiempo que pierdes",
+    title: "Automatización de procesos a medida",
+    description: "Diseñamos flujos que ejecutan solos tus tareas manuales y conectan las herramientas que ya usas, para que tu equipo deje de repetir trabajo.",
     features: ["Tareas repetitivas automatizadas", "Integración entre apps y APIs", "Flujos de trabajo a medida", "Reportes y alertas automáticas"],
     icon: "⚡",
     imageDir: "servicios/automation",
@@ -107,19 +107,19 @@ const items = services.map((s) => ({
       ))}
 
       <!-- Paneles por servicio -->
-      {items.map((s) => (
+      {items.map((s, si) => (
         <div
           id={`svc-panel-${s.id}`}
           role="tabpanel"
           aria-labelledby={`svc-tab-${s.id}`}
-          class="svc-panel absolute flex items-center"
+          class="svc-panel absolute flex items-start lg:items-center"
         >
           {s.images.length > 0 && (
             <div class="svc-photo absolute inset-0 overflow-hidden" aria-hidden="true">
               {s.images.map((src, idx) => (
                 <img src={src} alt="" data-slide={idx}
                      class:list={["svc-photo-img absolute inset-0 w-full h-full object-cover", { "is-current": idx === 0 }]}
-                     loading={idx === 0 ? "eager" : "lazy"} decoding="async" />
+                     loading={si === 0 && idx === 0 ? "eager" : "lazy"} decoding="async" />
               ))}
               <!-- Difuminado: más oscuro del lado izquierdo (donde va el texto blanco) -->
               <div class="absolute inset-0"
@@ -129,14 +129,16 @@ const items = services.map((s) => ({
                    style="background: linear-gradient(180deg, rgba(8,20,33,0.5) 0%, transparent 22%, transparent 68%, rgba(8,20,33,0.7) 100%);"></div>
             </div>
           )}
-          <div class="relative z-10 w-full max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <!-- max-h-full + scroll: en pantallas bajas (o en horizontal) el contenido
+               nunca queda recortado por el overflow-hidden del viewport. -->
+          <div class="relative z-10 w-full max-w-6xl mx-auto px-6 pt-4 pb-8 lg:py-0 max-h-full overflow-y-auto overscroll-contain grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
-              <p class="text-xs font-bold uppercase tracking-widest text-[#8fd2ff] mb-3">{s.subtitle}</p>
-              <h3 class="font-sn text-2xl md:text-4xl font-extrabold -tracking-[0.02em] text-white leading-tight mb-4">{s.title}</h3>
-              <p class="text-slate-300/90 text-sm md:text-base leading-relaxed mb-6 max-w-xl">{s.description}</p>
-              <ul class="space-y-2.5 mb-8">
-                {s.features.map((f) => (
-                  <li class="flex items-center gap-3 text-slate-200 text-sm font-medium">
+              <p class="svc-rise text-xs font-bold uppercase tracking-widest text-[#8fd2ff] mb-2 md:mb-3">{s.subtitle}</p>
+              <h3 class="svc-rise font-sn text-xl sm:text-2xl md:text-4xl font-extrabold -tracking-[0.02em] text-white leading-tight mb-3 md:mb-4">{s.title}</h3>
+              <p class="svc-rise text-slate-300/90 text-sm md:text-base leading-relaxed mb-5 md:mb-6 max-w-xl">{s.description}</p>
+              <ul class="svc-rise space-y-2 md:space-y-2.5 mb-6 md:mb-8">
+                {s.features.map((f, fi) => (
+                  <li class:list={["items-center gap-3 text-slate-200 text-sm font-medium", fi >= 3 ? "hidden md:flex" : "flex"]}>
                     <svg class="w-5 h-5 shrink-0 text-[#3b9eff]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
                       <circle cx="12" cy="12" r="9" class="opacity-30" />
@@ -146,7 +148,7 @@ const items = services.map((s) => ({
                 ))}
               </ul>
               <a href="/contacto"
-                 class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#62d84e] text-[#04140c] font-bold text-sm hover:bg-[#74e85f] transition-colors shadow-[0_10px_30px_rgba(98,216,78,0.25)]">
+                 class="svc-rise inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#62d84e] text-[#04140c] font-bold text-sm hover:bg-[#74e85f] transition-colors shadow-[0_10px_30px_rgba(98,216,78,0.25)]">
                 Cotizar proyecto
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
@@ -183,12 +185,9 @@ const items = services.map((s) => ({
       Desarrollo de páginas web, aplicaciones y software a medida
     </h2>
 
-    <!-- Quiénes somos: presentación breve de la empresa -->
-    <p class="text-center text-slate-300/85 text-sm md:text-base leading-relaxed max-w-3xl mx-auto mb-8">
-      Somos <strong class="text-white font-semibold">SurCode</strong>, una Empresa de software chilena. Desarrollamos <strong class="text-white font-semibold">páginas web, aplicaciones y sistemas a medida</strong> para
-      empresas e independientes que necesitan ordenar, automatizar y hacer crecer su negocio. Trabajamos cerca de cada cliente, con el objetivo de entregar un producto final que cumpla con sus expectativas y necesidades, y que además sea escalable y fácil de mantener.
-    </p>
-    <div class="svc-tablist relative flex w-full p-2 rounded-full bg-[#091627]/75 border border-white/10 shadow-2xl"
+    <!-- Bajo lg las 5 pestañas no caben: la barra se vuelve un carrusel horizontal
+         (las pestañas toman su ancho natural). Desde lg reparten el ancho por igual. -->
+    <div class="svc-tablist relative flex w-full p-2 rounded-full bg-[#091627]/75 border border-white/10 shadow-2xl overflow-x-auto snap-x"
          role="tablist" aria-label="Servicios de SurCode">
       <span class="svc-indicator absolute top-2 bottom-2 left-0 rounded-full bg-white shadow-lg" aria-hidden="true"></span>
       {services.map((s, i) => (
@@ -199,7 +198,7 @@ const items = services.map((s) => ({
           aria-controls={`svc-panel-${s.id}`}
           aria-selected={i === 0 ? "true" : "false"}
           tabindex={i === 0 ? "0" : "-1"}
-          class="svc-tab relative z-10 flex-1 text-center whitespace-nowrap px-3 py-3.5 rounded-full text-sm md:text-base font-bold transition-colors duration-300"
+          class="svc-tab relative z-10 shrink-0 snap-start lg:flex-1 text-center whitespace-nowrap px-4 lg:px-3 py-3.5 rounded-full text-sm md:text-base font-bold transition-colors duration-300"
         >
           {s.tab}
         </button>
@@ -245,8 +244,11 @@ const items = services.map((s) => ({
     root.querySelectorAll<HTMLElement>('.svc-photo').forEach((group) => {
       const imgs = Array.from(group.querySelectorAll<HTMLElement>('.svc-photo-img'));
       if (imgs.length < 2 || reduce) return;
+      const panel = group.closest('.svc-panel');
       let idx = 0;
       setInterval(() => {
+        // Solo avanza el servicio visible: los ocultos no gastan compositing ni red.
+        if (document.hidden || !panel?.classList.contains('is-shown')) return;
         imgs[idx].classList.remove('is-current');
         idx = (idx + 1) % imgs.length;
         imgs[idx].classList.add('is-current');
@@ -337,6 +339,16 @@ const items = services.map((s) => ({
       indicator.style.width = `${t.offsetWidth}px`;
     }
 
+    // En móvil la barra es un carrusel: al cambiar de servicio traemos la pestaña
+    // activa al centro para que nunca quede fuera de la vista.
+    function scrollTabIntoView(i: number, animate: boolean) {
+      const t = tabs[i];
+      if (!tablist || !t) return;
+      if (tablist.scrollWidth <= tablist.clientWidth) return; // no hay overflow (lg+)
+      const left = t.offsetLeft - (tablist.clientWidth - t.offsetWidth) / 2;
+      tablist.scrollTo({ left, behavior: animate && !reduce ? 'smooth' : 'auto' });
+    }
+
     function highlightNode(i: number) {
       nodes.forEach((n, idx) => n.classList.toggle('is-active', idx === i));
     }
@@ -349,24 +361,41 @@ const items = services.map((s) => ({
       panels.forEach((p) => p.classList.remove('is-shown'));
     }
 
+    // El contenido reaparece ANTES de que el plano termine de frenar: solapar las
+    // fases elimina el "hueco muerto" y hace que el cambio se sienta mucho más ágil.
+    const TRAVEL_MS = 1020;
+    const REVEAL_RATIO = 0.55;
+    let revealT: number | null = null;
+
     function activate(i: number, animate = true) {
+      const prev = active;
+      if (animate && i === prev) return;
       active = i;
       tabs.forEach((t, idx) => {
         const on = idx === i;
         t.setAttribute('aria-selected', String(on));
         t.tabIndex = on ? 0 : -1;
       });
+
+      // Sentido del movimiento: el panel saliente se va hacia atrás y el entrante
+      // llega desde adelante, coherente con la dirección del viaje.
+      const dir = i > prev ? 1 : -1;
+      panels[prev]?.style.setProperty('--dir', String(-dir));
+      panels[i]?.style.setProperty('--dir', String(dir));
+
       moveIndicator(i);
+      scrollTabIntoView(i, animate);
       highlightNode(i);
       hideAll();          // los mensajes desaparecen al empezar a navegar
       panTo(i, animate);
-      if (!animate || reduce) showActive(); // sin animación: aparece de inmediato
-    }
 
-    // Cuando el plano termina de desplazarse, reaparece el panel activo
-    plane.addEventListener('transitionend', (e) => {
-      if (e.target === plane && e.propertyName === 'transform') showActive();
-    });
+      if (revealT) clearTimeout(revealT);   // un clic nuevo cancela el revelado pendiente
+      if (!animate || reduce) {
+        showActive();     // sin animación: aparece de inmediato
+      } else {
+        revealT = window.setTimeout(showActive, TRAVEL_MS * REVEAL_RATIO);
+      }
+    }
 
     tabs.forEach((t, i) => t.addEventListener('click', () => activate(i)));
     tablist?.addEventListener('keydown', (e: KeyboardEvent) => {
@@ -386,13 +415,19 @@ const items = services.map((s) => ({
     let rT: number | null = null;
     window.addEventListener('resize', () => {
       if (rT) cancelAnimationFrame(rT);
-      rT = requestAnimationFrame(() => { layout(); moveIndicator(active); panTo(active, false); });
+      rT = requestAnimationFrame(() => {
+        layout(); moveIndicator(active); scrollTabIntoView(active, false); panTo(active, false);
+      });
     }, { passive: true });
   }
 </script>
 
 <style>
   .font-sn { font-family: 'Poppins', 'Geist', system-ui, sans-serif; }
+
+  /* Carrusel de pestañas sin barra de scroll visible (el gesto sigue funcionando) */
+  .svc-tablist { scrollbar-width: none; -ms-overflow-style: none; }
+  .svc-tablist::-webkit-scrollbar { display: none; }
 
   .svc-tab { color: #ffffff; }
   .svc-tab[aria-selected="true"] { color: #091627; }
@@ -402,22 +437,38 @@ const items = services.map((s) => ({
   }
 
   .svc-plane {
-    transition: transform 1.25s cubic-bezier(.65, 0, .35, 1);
+    /* Viaje más corto y con salida decidida: acelera rápido y aterriza suave */
+    transition: transform 1.02s cubic-bezier(.72, 0, .18, 1);
     will-change: transform;
   }
 
-  /* Los mensajes: desaparecen al navegar, reaparecen suave al detenerse */
+  /* Los mensajes: salen hacia el lado contrario al viaje y entran desde el opuesto.
+     --dir lo fija el JS (1 = avanzar, -1 = retroceder) para dar sentido espacial. */
   .svc-panel {
     opacity: 0;
-    transform: translateY(16px);
-    transition: opacity .55s ease, transform .55s ease;
+    transform: translate3d(calc(var(--dir, 1) * 3.5rem), 0, 0);
+    transition: opacity .5s ease, transform .6s cubic-bezier(.22, 1, .36, 1);
     pointer-events: none; /* los paneles ocultos no deben capturar clics (tapaban el botón) */
   }
   .svc-panel.is-shown {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
     pointer-events: auto;  /* solo el panel activo es interactivo */
   }
+
+  /* Entrada escalonada del contenido: eyebrow -> título -> texto -> lista -> CTA */
+  .svc-rise {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .5s cubic-bezier(.22, 1, .36, 1),
+                transform .6s cubic-bezier(.22, 1, .36, 1);
+  }
+  .svc-panel.is-shown .svc-rise { opacity: 1; transform: none; }
+  .svc-panel.is-shown .svc-rise:nth-child(1) { transition-delay: .02s; }
+  .svc-panel.is-shown .svc-rise:nth-child(2) { transition-delay: .10s; }
+  .svc-panel.is-shown .svc-rise:nth-child(3) { transition-delay: .18s; }
+  .svc-panel.is-shown .svc-rise:nth-child(4) { transition-delay: .26s; }
+  .svc-panel.is-shown .svc-rise:nth-child(5) { transition-delay: .34s; }
 
   /* Foto de fondo por servicio: las imágenes se alternan con crossfade + zoom lento (Ken Burns) */
   .svc-photo-img {
