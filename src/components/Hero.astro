@@ -32,17 +32,26 @@
   <div class="container mx-auto px-6 relative z-10">
     <div class="max-w-3xl">
 
+      <!-- Eyebrow sobre el titular -->
+      <p class="reveal reveal-1 text-[11px] sm:text-xs font-bold uppercase tracking-[0.3em] text-slate-400 mb-6">
+        Software Factory
+      </p>
+
       <!-- Titular: identidad de marca -->
-      <h1 class="reveal reveal-2 font-sn text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold -tracking-[0.02em] leading-[1.0] text-white">
-        <span class="block">Desarrollo <span class="text-[#62d84e]">Web</span></span>
-        <span class="block">en Chile</span>
+      <h1 class="reveal reveal-2 font-sn text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-extrabold -tracking-[0.02em] leading-[1.0] text-white">
+        <span class="block text-[0.41em] leading-none mb-[0.08em]">Desarrollo <span class="text-[#62d84e]">Web</span></span>
+        <span class="flex items-baseline gap-[0.28em]">
+          <span>en</span>
+          <img src="/industrias/marca-chile.webp" alt="Chile" width="471" height="322"
+               loading="eager" decoding="async"
+               class="hero-chile w-auto select-none pointer-events-none" />
+        </span>
       </h1>
 
       <!-- Bajada: la propuesta -->
       <p class="font-sn mt-5 text-1xl sm:text-2xl lg:text-3xl font-extrabold -tracking-[0.02em] leading-[1.12]">
-        <span class="block text-white reveal reveal-3">Páginas web, aplicaciones</span>
-        <span class="block text-[#62d84e] reveal reveal-3">y software a medida</span>
-        <span class="block text-white reveal reveal-3">para tu empresa.</span>
+        <span class="block text-[#62d84e] reveal reveal-3">Software a medida</span>
+        <span class="block text-white reveal reveal-3">para llevar tu negocio al siguiente nivelnecesiy.</span>
       </p>
 
       
@@ -59,6 +68,19 @@
         </a>
       </div>
 
+      <!-- Métricas: números que cuentan desde 0 al cargar -->
+      <div class="reveal reveal-5 flex items-center gap-8 sm:gap-10 mt-12">
+        <div>
+          <span class="hero-stat font-sn block text-3xl sm:text-4xl font-black text-white tabular-nums leading-none" data-count="400">+0</span>
+          <span class="block mt-1.5 text-[10px] uppercase tracking-[0.25em] text-slate-400 font-bold">Proyectos</span>
+        </div>
+        <div class="w-px h-11 bg-white/15" aria-hidden="true"></div>
+        <div>
+          <span class="hero-stat font-sn block text-3xl sm:text-4xl font-black text-white tabular-nums leading-none" data-count="7">+0</span>
+          <span class="block mt-1.5 text-[10px] uppercase tracking-[0.25em] text-slate-400 font-bold">Años de experiencia</span>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -67,6 +89,18 @@
   /* Tipografía redondeada estilo ServiceNow (Gilroy) -> Poppins como alternativa libre */
   .font-sn {
     font-family: 'Poppins', 'Geist', system-ui, sans-serif;
+  }
+
+  /* Logo Marca Chile integrado en el H1. Medido sobre la imagen real:
+     la palabra "Chile" ocupa el 38% inferior y toca el borde de abajo, así que
+     con items-baseline el borde inferior del logo cae justo en la línea base del
+     texto. height = 0.72em (altura de mayúsculas del titular) / 0.38 ≈ 1.88em.
+     "Desarrollo Web" va más pequeño (0.46em) y termina justo donde arranca el
+     remolino: las estrellas suben por el costado derecho de la frase sin chocar.
+     El margen negativo pega las dos líneas dejando pasar las estrellas. */
+  .hero-chile {
+    height: 1.88em;
+    margin-top: -1.08em;
   }
 
   /* Difuminado del bloque completo de imágenes: funde el borde izquierdo (lado del
@@ -129,6 +163,21 @@
   // Crossfade entre las imágenes translúcidas del hero
   const heroImgs = Array.from(document.querySelectorAll<HTMLElement>('#inicio .hero-img'));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Métricas: conteo desde 0 hasta el valor final (arranca junto con su reveal)
+  document.querySelectorAll<HTMLElement>('#inicio .hero-stat').forEach((el) => {
+    const target = Number(el.dataset.count || '0');
+    if (reduceMotion) { el.textContent = '+' + target; return; }
+    const DURATION = 1600, DELAY = 700;
+    const start = performance.now() + DELAY;
+    const frame = (now: number) => {
+      const t = Math.min(1, Math.max(0, (now - start) / DURATION));
+      const eased = 1 - Math.pow(1 - t, 3); // ease-out: rápido al inicio, se frena al final
+      el.textContent = '+' + Math.round(target * eased);
+      if (t < 1) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  });
   if (heroImgs.length > 1 && !reduceMotion) {
     let i = 0;
     setInterval(() => {

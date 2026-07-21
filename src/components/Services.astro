@@ -17,20 +17,11 @@ function listImages(dir: string): string[] {
 
 const services = [
   {
-    id: "ai", tab: "IA",
-    subtitle: "Lleva tu negocio a la vanguardia",
-    title: "Integraciones de Inteligencia Artificial",
-    description: "Conectamos modelos de IA a tus procesos: chatbots, agentes y análisis inteligente que trabajan por ti las 24 horas.",
-    features: ["Chatbots y asistentes con IA","Procesamiento de documentos", "Automatización inteligente de tareas", ],
-    icon: "🤖",
-    imageDir: "servicios/ai",
-  },
-  {
     id: "shield", tab: "Paginas web ",
     subtitle: "Dale Cara a tu Negocio en Internet",
     title: "Páginas Web Corporativas y portafolios para profesionales",
-    description: "Auditamos y blindamos tu infraestructura para mantener tus datos seguros, íntegros y siempre disponibles.",
-    features: ["Pagina web corporativa", "Portafolio para profesionales", "Diseño moderno y responsivo", "Optimización SEO"],
+    description: "Desarrollamos la pagina web que necesita tu negocio.",
+    features: ["Hosting y diminio gratis 1 año", "Pagina web corporativa", "Portafolio para profesionales", "Diseño moderno y responsivo", "Optimización SEO"],
     icon: "🛡️",
     imageDir: "servicios/shield",
   },
@@ -51,6 +42,15 @@ const services = [
     features: ["Carrito y gestión de inventario", "Pagos seguros", "Experiencia de usuario fluida", "Hosting y dominio gratis 1 año"],
     icon: "🛍️",
     imageDir: "servicios/ecommerce",
+  },
+  {
+    id: "ai", tab: "IA",
+    subtitle: "Lleva tu negocio a la vanguardia",
+    title: "Integraciones de Inteligencia Artificial",
+    description: "Conectamos modelos de IA a tus procesos: chatbots, agentes y análisis inteligente que trabajan por ti las 24 horas.",
+    features: ["Chatbots y asistentes con IA","Procesamiento de documentos", "Automatización inteligente de tareas", ],
+    icon: "🤖",
+    imageDir: "servicios/ai",
   },
    {
     id: "automation", tab: "Automatización",
@@ -177,11 +177,17 @@ const items = services.map((s) => ({
   </div>
 
   <!-- Menú (overlay por encima de la figura) -->
-  <div class="relative z-20 pt-8 px-3 sm:px-4 lg:px-6">
+  <div class="svc-head relative z-20 pt-8 px-3 sm:px-4 lg:px-6">
     <!-- H2 semántico de la sección: discreto (estilo eyebrow), con las keywords del rubro -->
-    <h2 class="text-center text-[11px] font-bold uppercase tracking-[0.3em] text-[#62d84e] mb-4">
+    <h2 class="text-center text-[11px] font-bold uppercase tracking-[0.3em] text-slate-400 mb-4">
       Desarrollo de páginas web, aplicaciones y software a medida
     </h2>
+
+    <!-- Quiénes somos: presentación breve de la empresa -->
+    <p class="text-center text-slate-300/85 text-sm md:text-base leading-relaxed max-w-3xl mx-auto mb-8">
+      Somos <strong class="text-white font-semibold">SurCode</strong>, una Empresa de software chilena. Desarrollamos <strong class="text-white font-semibold">páginas web, aplicaciones y sistemas a medida</strong> para
+      empresas e independientes que necesitan ordenar, automatizar y hacer crecer su negocio. Trabajamos cerca de cada cliente, con el objetivo de entregar un producto final que cumpla con sus expectativas y necesidades, y que además sea escalable y fácil de mantener.
+    </p>
     <div class="svc-tablist relative flex w-full p-2 rounded-full bg-[#091627]/75 border border-white/10 shadow-2xl"
          role="tablist" aria-label="Servicios de SurCode">
       <span class="svc-indicator absolute top-2 bottom-2 left-0 rounded-full bg-white shadow-lg" aria-hidden="true"></span>
@@ -231,6 +237,7 @@ const items = services.map((s) => ({
     });
     const nodes = Array.from(root.querySelectorAll<HTMLElement>('.svc-node'));
     const panels = Array.from(root.querySelectorAll<HTMLElement>('.svc-panel'));
+    const head = root.querySelector('.svc-head') as HTMLElement | null;
     const N = tabs.length;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -297,11 +304,16 @@ const items = services.map((s) => ({
       spineGlow.setAttribute('d', d);
 
       nodes.forEach((n, i) => { n.style.left = `${pts[i].x}px`; n.style.top = `${pts[i].y}px`; });
+
+      // El encabezado (título + presentación + pestañas) se superpone arriba: reservamos
+      // su alto como padding para que el contenido del panel quede centrado por debajo.
+      const headH = head ? head.offsetHeight : 0;
       panels.forEach((p, i) => {
         p.style.left = `${pts[i].x - vw / 2}px`;
         p.style.top = `${pts[i].y - vh / 2}px`;
         p.style.width = `${vw}px`;
         p.style.height = `${vh}px`;
+        p.style.paddingTop = `${headH}px`;
       });
     }
 

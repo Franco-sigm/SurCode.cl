@@ -20,8 +20,9 @@ Es decir, evitar el patrón de:
 Este tipo de elemento se ve "publicitario/alarmista" y **no va** en este sitio.
 El plazo de la ley se comunica de forma sobria dentro del contador, no como badge.
 
-Si necesitas un "eyebrow" sobre un título, usa texto simple verde
-(`text-[#62d84e] uppercase tracking-widest`) SIN fondo de píldora ni colores de alerta.
+Si necesitas un "eyebrow" sobre un título, usa texto simple SIN fondo de píldora
+ni colores de alerta: verde (`text-[#62d84e] uppercase tracking-widest`) o gris
+sobrio (`text-slate-400`), según el contexto. El del Hero va en gris.
 
 ## Notas del proyecto
 

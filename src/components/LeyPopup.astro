@@ -1,0 +1,122 @@
+---
+// Popup promocional (tipo publicidad) de asesoría Ley 21.719.
+// Aparece unos segundos después de cargar la home, UNA vez por sesión.
+// Se cierra con la X, clic en el fondo o tecla Escape.
+---
+
+<div id="ley-popup" class="fixed inset-0 z-[300] hidden items-center justify-center p-5" role="dialog" aria-modal="true" aria-labelledby="ley-popup-title">
+  <!-- Fondo oscurecido -->
+  <div id="ley-popup-backdrop" class="absolute inset-0 bg-[#020509]/70 backdrop-blur-sm"></div>
+
+  <!-- Tarjeta -->
+  <div id="ley-popup-card" class="relative w-full max-w-md rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+    <!-- Fondo violeta (mismo lenguaje que la tarjeta destacada de la sección Ley) -->
+    <div class="absolute inset-0 bg-gradient-to-br from-[#1b1147] via-[#3a1d7a] to-[#7c3aed]"></div>
+    <div class="absolute -top-20 -right-20 w-72 h-72 bg-[#c084fc]/40 blur-[100px] rounded-full pointer-events-none"></div>
+    <div class="absolute inset-0 opacity-[0.10]"
+         style="background-image: repeating-radial-gradient(circle at center, transparent 0, transparent 38px, #a78bfa 39px, #a78bfa 40px);"></div>
+
+    <!-- Botón cerrar -->
+    <button id="ley-popup-close" type="button" aria-label="Cerrar"
+            class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-colors">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <div class="relative z-10 p-8 md:p-9">
+      <!-- Estrella de marca -->
+      <span class="block w-12 h-12 mb-5" aria-hidden="true">
+        <svg viewBox="-8 -8 116 116" class="w-full h-full overflow-visible drop-shadow-[0_6px_16px_rgba(98,216,78,0.45)]">
+          <defs>
+            <linearGradient id="popupStarFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#84ef67"/>
+              <stop offset="0.5" stop-color="#62d84e"/>
+              <stop offset="1" stop-color="#3aab2b"/>
+            </linearGradient>
+          </defs>
+          <path d="M50,7 L61.76,35.82 L92.8,38.1 L69.02,58.18 L76.45,88.4 L50,72 L23.55,88.4 L30.98,58.18 L7.2,38.1 L38.24,35.82 Z"
+                fill="url(#popupStarFill)" stroke="#2f7d1f" stroke-width="5.5" stroke-linejoin="round"/>
+        </svg>
+      </span>
+
+      <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#84ef67] mb-3">Ley 21.719 · Protección de datos</p>
+
+      <h2 id="ley-popup-title" class="font-sn text-2xl md:text-[1.7rem] font-extrabold -tracking-[0.02em] leading-tight text-white mb-3">
+        ¿Tu empresa ya cumple con la nueva Ley de Datos?
+      </h2>
+
+      <p class="text-violet-100/80 text-sm leading-relaxed mb-7">
+        Si manejas datos de clientes, la Ley 21.719 te aplica. Te asesoramos y construimos
+        el software para que llegues en regla, sin frenar tu negocio.
+      </p>
+
+      <div class="flex flex-col gap-3">
+        <a href="/contacto"
+           class="inline-flex items-center justify-center h-12 rounded-full bg-[#62d84e] text-[#04101f] font-bold text-sm transition-all hover:bg-[#74e85f] hover:scale-[1.02] shadow-[0_10px_30px_rgba(98,216,78,0.35)]">
+          Quiero mi diagnóstico gratis
+        </a>
+        <a href="/#ley-21719" id="ley-popup-more"
+           class="inline-flex items-center justify-center gap-2 text-white/90 font-bold text-sm hover:text-[#84ef67] transition-colors">
+          Saber más de la ley
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const popup = document.getElementById('ley-popup');
+  const card = document.getElementById('ley-popup-card');
+  const backdrop = document.getElementById('ley-popup-backdrop');
+  const closeBtn = document.getElementById('ley-popup-close');
+  const moreLink = document.getElementById('ley-popup-more');
+  const KEY = 'surcode-ley-popup';
+
+  const close = () => {
+    popup?.classList.add('is-leaving');
+    setTimeout(() => popup?.remove(), 250);
+  };
+
+  if (popup && !sessionStorage.getItem(KEY)) {
+    // Aparece a los pocos segundos de cargar, una sola vez por sesión
+    setTimeout(() => {
+      sessionStorage.setItem(KEY, '1');
+      popup.classList.remove('hidden');
+      popup.classList.add('flex');
+      closeBtn?.focus();
+    }, 3500);
+
+    closeBtn?.addEventListener('click', close);
+    backdrop?.addEventListener('click', close);
+    moreLink?.addEventListener('click', close);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !popup.classList.contains('hidden')) close();
+    });
+  } else {
+    popup?.remove();
+  }
+</script>
+
+<style>
+  .font-sn { font-family: 'Poppins', 'Geist', system-ui, sans-serif; }
+
+  /* Entrada: el fondo se funde y la tarjeta hace pop desde abajo */
+  #ley-popup-backdrop { animation: popup-fade 0.3s ease-out both; }
+  #ley-popup-card { animation: popup-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
+  @keyframes popup-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes popup-rise {
+    from { opacity: 0; transform: translateY(28px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Salida rápida al cerrar */
+  #ley-popup.is-leaving { transition: opacity 0.25s ease; opacity: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #ley-popup-backdrop, #ley-popup-card { animation: none; }
+  }
+</style>
