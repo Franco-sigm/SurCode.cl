@@ -7,6 +7,20 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^(.*)$ https://surcode.cl/$1 [L,R=301]
 
+# Rutas antiguas /industrias/* → /rubros/* (301 reales; Astro solo genera meta refresh).
+# Slugs exactos a propósito: en /industrias/ también viven marca-chile.webp y afines.
+RewriteRule ^industrias/inmobiliario/?$ /rubros/corredoras-de-propiedades/ [L,R=301]
+RewriteRule ^industrias/retail/?$       /rubros/tiendas-y-comercio/        [L,R=301]
+RewriteRule ^industrias/turismo/?$      /rubros/turismo-y-hospedaje/       [L,R=301]
+
+# Sin equivalente directo: van a la sección de rubros de la home.
+RewriteRule ^industrias/mineria/?$           /#rubros [L,R=301,NE]
+RewriteRule ^industrias/vitivinicola/?$      /#rubros [L,R=301,NE]
+RewriteRule ^industrias/agroexportacion/?$   /#rubros [L,R=301,NE]
+RewriteRule ^industrias/pesca-acuicultura/?$ /#rubros [L,R=301,NE]
+RewriteRule ^industrias/logistica/?$         /#rubros [L,R=301,NE]
+RewriteRule ^industrias/servicios-pymes/?$   /#rubros [L,R=301,NE]
+
 # Caché larga para assets con hash o que rara vez cambian
 <IfModule mod_expires.c>
   ExpiresActive On

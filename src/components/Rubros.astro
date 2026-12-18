@@ -1,12 +1,12 @@
 ---
-// Sección "Industrias": cómo SurCode aporta tecnología a los principales sectores
-// económicos de Chile. Pensada para que cada visitante se vea reflejado en su rubro
-// y para SEO local (software para minería, agro, viñas, turismo, etc.).
-// Los datos viven en src/data/industrias.ts; cada tarjeta enlaza a /industrias/<slug>.
-import { industrias } from "../data/industrias";
+// Sección "Rubros": para qué tipo de negocio trabajamos y qué le ofrecemos a cada
+// uno. Apunta a negocios chicos y medianos que sí buscan proveedor en Google
+// (clínicas, abogados, contadores, corredoras, tiendas, hospedaje).
+// Los datos viven en src/data/rubros.ts; cada tarjeta enlaza a /rubros/<slug>.
+import { rubros } from "../data/rubros";
 ---
 
-<section id="industrias" class="relative py-24 overflow-hidden"
+<section id="rubros" class="relative py-24 overflow-hidden"
          style="background: linear-gradient(180deg, #0a0f1d 0%, #0a1626 50%, #0a0f1d 100%);">
   <!-- Glows de marca -->
   <div class="absolute inset-0 z-0 pointer-events-none">
@@ -30,37 +30,34 @@ import { industrias } from "../data/industrias";
       <div class="text-center lg:text-left max-w-sm lg:ml-8 xl:ml-12">
 
         <h2 class="font-sn text-3xl md:text-4xl lg:text-5xl font-extrabold -tracking-[0.02em] text-white leading-[1.08] mb-4">
-          Software para los motores de nuestro país
+          Software pensado para tu rubro
         </h2>
         <p class="text-slate-300/80 text-base md:text-lg leading-relaxed">
-          Comprometidos con el desarrollo tecnológico de nuestros sectores clave.
+          Cada negocio se traba en un punto distinto. Estos son los rubros donde sabemos exactamente dónde mirar.
         </p>
       </div>
     </div>
 
-    <!-- Grilla de industrias: cada tarjeta enlaza a su página de rubro -->
+    <!-- Grilla de rubros: cada tarjeta enlaza a su página -->
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {industrias.map((ind) => (
+      {rubros.map((r) => (
         <a
-          href={`/industrias/${ind.slug}`}
+          href={`/rubros/${r.slug}`}
           class="group flex flex-col rounded-3xl border border-white/10 bg-white/[0.03] p-7 hover:border-[#62d84e]/40 hover:bg-white/[0.05] hover:-translate-y-1 transition-all duration-300"
         >
           <div class="flex items-center gap-3 mb-4">
             <span class="w-1.5 h-7 rounded-full bg-[#62d84e] shrink-0"></span>
-            <h3 class="font-sn text-lg md:text-xl font-extrabold text-white leading-tight">{ind.name}</h3>
+            <h3 class="font-sn text-lg md:text-xl font-extrabold text-white leading-tight">{r.short}</h3>
           </div>
-          <p class="text-slate-400 text-sm leading-relaxed mb-5">{ind.context}</p>
-          <ul class="space-y-2.5">
-            {ind.solutions.map((s) => (
-              <li class="flex items-start gap-2.5 text-slate-300 text-sm">
-                <svg class="w-4 h-4 mt-0.5 shrink-0 text-[#3b9eff]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
-                  <circle cx="12" cy="12" r="9" class="opacity-30" />
-                </svg>
-                <span>{s.title}</span>
-              </li>
-            ))}
-          </ul>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5 flex-1">{r.context}</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#3b9eff]/25 bg-[#3b9eff]/10 px-3 py-1.5 text-xs font-semibold text-[#8fc7ff]">
+              Página web
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#62d84e]/25 bg-[#62d84e]/10 px-3 py-1.5 text-xs font-semibold text-[#84ef67]">
+              Sistema a medida
+            </span>
+          </div>
           <span class="mt-6 pt-4 border-t border-white/5 inline-flex items-center gap-2 text-sm font-bold text-[#62d84e] group-hover:gap-3 transition-all">
             Ver cómo aportamos
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -71,9 +68,9 @@ import { industrias } from "../data/industrias";
       ))}
     </div>
 
-    <!-- Cierre: ¿no ves tu industria? -->
+    <!-- Cierre: ¿no ves tu rubro? -->
     <p class="text-center text-slate-400 text-sm mt-12">
-      ¿No ves tu industria aquí?
+      ¿No ves tu rubro aquí?
       <a href="/contacto" class="text-[#62d84e] font-semibold hover:underline">Cuéntanos tu caso y diseñamos la solución →</a>
     </p>
   </div>

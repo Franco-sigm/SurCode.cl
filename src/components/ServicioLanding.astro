@@ -1,0 +1,318 @@
+---
+// Plantilla compartida de las landings de servicio (/desarrollo-de-paginas-web y
+// /desarrollo-de-aplicaciones-web). El contenido vive en src/data/landings.ts.
+import SaberMasCta from './SaberMasCta.astro';
+import type { Landing } from '../data/landings';
+
+interface Props { data: Landing }
+const { data } = Astro.props;
+
+const url = `https://surcode.cl/${data.slug}`;
+
+// Íconos de la sección "cómo está hecho". La clave viaja en Bloque.icon; si un
+// bloque no la trae, la tarjeta cae de vuelta al número correlativo.
+const ICONS: Record<string, string> = {
+  design: "M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z",
+  mobile: "M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z",
+  speed: "M13 10V3L4 14h7v7l9-11h-7z",
+  seo: "M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zM8.5 11h5M11 8.5v5",
+  chat: "M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.9 9.9 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z",
+  key: "M15 7a2 2 0 012 2m4-2a6 6 0 01-7.743 5.743L11 14H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z",
+  process: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z",
+  modules: "M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zM14 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z",
+  users: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z",
+  chart: "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z",
+  link: "M13.828 10.172a4 4 0 010 5.656l-3 3a4 4 0 01-5.656-5.656l1.5-1.5m6.5-6.5l1.5-1.5a4 4 0 115.656 5.656l-3 3a4 4 0 01-5.656 0",
+  devices: "M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z",
+  shield: "M9 12l2 2 4-4M12 3l7 4v5c0 4.418-2.99 8.29-7 9-4.01-.71-7-4.582-7-9V7l7-4z",
+  steps: "M4 20h4v-5H4v5zM10 20h4V10h-4v10zM16 20h4V5h-4v15z",
+};
+
+// FAQPage: habilita el bloque desplegable de preguntas en los resultados de Google.
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": data.faq.map((f) => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a },
+  })),
+};
+
+// Ofertas con precio: sólo cuando la landing publica planes. Le permite a Google
+// mostrar el rango de precios junto al resultado.
+const offersSchema = data.planes
+  ? {
+      offers: data.planes.map((p) => ({
+        "@type": "Offer",
+        "name": p.name,
+        "price": p.priceNumber,
+        "priceCurrency": "CLP",
+        "availability": "https://schema.org/InStock",
+        "url": url,
+      })),
+    }
+  : {};
+
+// Service: describe la oferta y la zona atendida.
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": data.h1,
+  "serviceType": data.h1,
+  "description": data.seoDescription,
+  "url": url,
+  "provider": { "@type": "Organization", "name": "SurCode", "url": "https://surcode.cl" },
+  "areaServed": { "@type": "Country", "name": "Chile" },
+  ...offersSchema,
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": data.incluyeTitle,
+    "itemListElement": data.incluye.map((b) => ({
+      "@type": "Offer",
+      "itemOffered": { "@type": "Service", "name": b.title, "description": b.desc },
+    })),
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://surcode.cl" },
+    { "@type": "ListItem", "position": 2, "name": data.h1, "item": url },
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+<!-- Hero -->
+<section class="relative pt-36 pb-16 overflow-hidden bg-gradient-to-br from-[#04101f] via-[#06203f] to-[#0a4d8f]">
+  <div class="absolute inset-0 z-0 pointer-events-none">
+    <div class="absolute top-1/4 right-0 w-[600px] h-[450px] bg-cyan-500/20 rounded-full blur-[160px]"></div>
+    <div class="absolute -bottom-10 left-0 w-[500px] h-[400px] bg-[#2bbf4f]/12 rounded-full blur-[160px]"></div>
+    <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-[#0a0f1d]"></div>
+  </div>
+  <div class="max-w-4xl mx-auto px-6 relative z-10">
+    <nav class="flex items-center gap-2 text-sm text-slate-400 mb-6" aria-label="Ruta de navegación">
+      <a href="/" class="hover:text-[#62d84e] transition-colors">Inicio</a>
+      <span class="text-slate-600">/</span>
+      <span class="text-slate-200">{data.h1}</span>
+    </nav>
+    <span class="inline-block text-[11px] font-bold uppercase tracking-[0.3em] text-[#62d84e] mb-5">{data.eyebrow}</span>
+    <h1 class="font-sn text-4xl md:text-5xl lg:text-6xl font-extrabold -tracking-[0.02em] text-white leading-[1.05] mb-6">
+      {data.h1}
+    </h1>
+    <p class="text-slate-200/90 text-lg leading-relaxed max-w-2xl mb-8">{data.lead}</p>
+    {data.planes && (
+      <div class="flex flex-wrap items-center gap-x-7 gap-y-3 mb-9 text-sm">
+        <span class="flex items-center gap-2 text-slate-200">
+          <svg class="w-[18px] h-[18px] text-[#62d84e] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.5l5 5 10-11" />
+          </svg>
+          Desde <strong class="font-bold text-white">{data.planes[0].price} + IVA</strong>
+        </span>
+        <span class="flex items-center gap-2 text-slate-200">
+          <svg class="w-[18px] h-[18px] text-[#62d84e] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.5l5 5 10-11" />
+          </svg>
+          Entrega en <strong class="font-bold text-white">{data.planes[0].plazo}</strong>
+        </span>
+        <span class="flex items-center gap-2 text-slate-200">
+          <svg class="w-[18px] h-[18px] text-[#62d84e] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.5l5 5 10-11" />
+          </svg>
+          Hosting y dominio <strong class="font-bold text-white">incluidos</strong>
+        </span>
+      </div>
+    )}
+    <div class="flex flex-col sm:flex-row gap-4">
+      <a href="/contacto"
+         class="inline-flex items-center justify-center px-8 h-14 rounded-full bg-[#62d84e] text-[#04101f] font-bold text-sm transition-all hover:bg-[#74e85f] hover:scale-105 shadow-[0_10px_40px_rgba(98,216,78,0.35)]">
+        Solicitar diagnóstico gratis
+      </a>
+      <a href={data.planes ? "#precios" : "#preguntas"}
+         class="inline-flex items-center justify-center px-8 h-14 rounded-full border-2 border-[#62d84e] text-white font-bold text-sm transition-all hover:bg-[#62d84e]/10">
+        {data.planes ? "Ver precios y plazos" : "Ver preguntas frecuentes"}
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Qué incluye -->
+<section class="relative py-20 bg-[#0a0f1d]">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="font-sn text-2xl md:text-3xl font-extrabold -tracking-[0.02em] text-white leading-tight mb-10 max-w-2xl">
+      {data.incluyeTitle}
+    </h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {data.incluye.map((b, i) => (
+        <div class="group relative rounded-2xl border border-white/10 bg-white/[0.02] p-6 overflow-hidden hover:border-[#62d84e]/35 hover:bg-white/[0.04] transition-all duration-300">
+          <div class="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-[#62d84e]/0 blur-2xl group-hover:bg-[#62d84e]/10 transition-colors duration-500 pointer-events-none"></div>
+          <div class="relative">
+            {b.icon && ICONS[b.icon] ? (
+              <div class="w-11 h-11 rounded-xl bg-[#62d84e]/10 border border-[#62d84e]/25 flex items-center justify-center mb-4 group-hover:border-[#62d84e]/50 transition-colors">
+                <svg class="w-[22px] h-[22px] text-[#62d84e]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                  <path stroke-linecap="round" stroke-linejoin="round" d={ICONS[b.icon]} />
+                </svg>
+              </div>
+            ) : (
+              <span class="font-sn text-xl font-extrabold text-[#62d84e]/40">{String(i + 1).padStart(2, '0')}</span>
+            )}
+            <h3 class="font-sn text-lg font-bold text-white mb-2 leading-tight">{b.title}</h3>
+            <p class="text-slate-300/90 text-sm leading-relaxed">{b.desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Para quién es -->
+<section class="relative py-20 overflow-hidden"
+         style="background: linear-gradient(180deg, #0a0f1d 0%, #0a1626 50%, #0a0f1d 100%);">
+  <div class="absolute -bottom-32 right-0 w-[600px] h-[500px] bg-[#2bbf4f]/10 rounded-full blur-[170px] pointer-events-none"></div>
+  <div class="max-w-4xl mx-auto px-6 relative z-10">
+    <h2 class="font-sn text-2xl md:text-3xl font-extrabold -tracking-[0.02em] text-white leading-tight mb-10">
+      {data.paraQuienTitle}
+    </h2>
+    <ul class="space-y-4">
+      {data.paraQuien.map((p) => (
+        <li class="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <svg class="w-6 h-6 shrink-0 text-[#3b9eff] mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+            <circle cx="12" cy="12" r="9" class="opacity-30" />
+          </svg>
+          <span class="text-slate-200 text-sm md:text-base leading-relaxed">{p}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- Precio -->
+<section id="precios" class="relative py-20 bg-[#0a0f1d] scroll-mt-24">
+  <div class={data.planes ? "max-w-5xl mx-auto px-6" : "max-w-3xl mx-auto px-6"}>
+    <div class="max-w-3xl">
+      <h2 class="font-sn text-2xl md:text-3xl font-extrabold -tracking-[0.02em] text-white leading-tight mb-5">
+        {data.precioTitle}
+      </h2>
+      <p class="text-slate-300/90 text-base leading-relaxed mb-10">{data.precioIntro}</p>
+    </div>
+
+    {data.planes && (
+      <div class="grid md:grid-cols-2 gap-6 mb-14">
+        {data.planes.map((p) => (
+          <div class={`relative flex flex-col rounded-3xl border p-7 md:p-8 transition-colors ${
+            p.destacado
+              ? 'border-[#62d84e]/45 bg-[#62d84e]/[0.06]'
+              : 'border-white/10 bg-white/[0.03] hover:border-white/20'
+          }`}>
+            <h3 class="font-sn text-xl md:text-2xl font-extrabold text-white leading-tight">{p.name}</h3>
+            <p class="text-slate-300/90 text-sm leading-relaxed mt-3">{p.desc}</p>
+
+            <div class="mt-7 pb-7 border-b border-white/10">
+              <div class="flex items-end gap-2 flex-wrap">
+                <span class="font-sn text-4xl md:text-[2.75rem] font-extrabold -tracking-[0.03em] text-white leading-none">{p.price}</span>
+                <span class="text-slate-400 text-sm font-medium pb-1">{p.priceNote}</span>
+              </div>
+              <p class="flex items-center gap-2 text-[#84ef67] text-sm font-semibold mt-4">
+                <svg class="w-[18px] h-[18px] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="9" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+                </svg>
+                Entrega en {p.plazo}
+              </p>
+            </div>
+
+            <ul class="space-y-3 mt-7 flex-1">
+              {p.features.map((f) => (
+                <li class="flex items-start gap-3">
+                  <svg class="w-[18px] h-[18px] shrink-0 text-[#62d84e] mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.5l5 5 10-11" />
+                  </svg>
+                  <span class="text-slate-200 text-sm leading-relaxed">{f}</span>
+                </li>
+              ))}
+            </ul>
+
+            <a href="/contacto"
+               class={`mt-8 inline-flex items-center justify-center px-6 py-4 rounded-full font-bold text-sm transition-all ${
+                 p.destacado
+                   ? 'bg-[#62d84e] text-[#04101f] hover:bg-[#74e85f] shadow-[0_10px_36px_rgba(98,216,78,0.3)]'
+                   : 'border-2 border-[#62d84e]/70 text-white hover:bg-[#62d84e]/10'
+               }`}>
+              Cotizar {p.name.toLowerCase()}
+            </a>
+          </div>
+        ))}
+      </div>
+    )}
+
+    <div class="max-w-3xl">
+      {data.precioFactoresTitle && (
+        <h3 class="font-sn text-lg md:text-xl font-extrabold text-white leading-tight mb-5">
+          {data.precioFactoresTitle}
+        </h3>
+      )}
+      <ul class="space-y-3">
+        {data.precioFactores.map((f) => (
+          <li class="flex items-start gap-3 text-slate-200 text-sm md:text-base leading-relaxed">
+            <span class="text-[#62d84e] font-bold shrink-0 mt-0.5">—</span>
+            {f}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Preguntas frecuentes -->
+<section id="preguntas" class="relative py-20 overflow-hidden scroll-mt-24"
+         style="background: linear-gradient(160deg, #060d18 0%, #08182a 60%, #0a1f31 100%);">
+  <div class="absolute -top-32 -left-24 w-[500px] h-[500px] bg-[#1f6dd0]/12 rounded-full blur-[150px] pointer-events-none"></div>
+  <div class="max-w-3xl mx-auto px-6 relative z-10">
+    <h2 class="font-sn text-2xl md:text-3xl font-extrabold -tracking-[0.02em] text-white leading-tight mb-10">
+      {data.faqTitle}
+    </h2>
+    <div class="space-y-4">
+      {data.faq.map((f) => (
+        <details class="group rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-7 open:border-[#62d84e]/30 transition-colors">
+          <summary class="flex items-start gap-3 cursor-pointer list-none font-sn text-base md:text-lg font-bold text-white">
+            <span class="text-[#62d84e] shrink-0">—</span>
+            <span class="flex-1">{f.q}</span>
+            <svg class="w-5 h-5 shrink-0 text-slate-400 transition-transform duration-300 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </summary>
+          <p class="text-slate-300/90 text-sm md:text-[15px] leading-relaxed mt-3 pl-7">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Enlace cruzado al otro servicio -->
+<section class="relative py-16 bg-[#0a0f1d] border-t border-white/5">
+  <div class="max-w-3xl mx-auto px-6 text-center">
+    <p class="text-slate-300/90 text-base md:text-lg leading-relaxed mb-6">{data.cruce.texto}</p>
+    <a href={data.cruce.href}
+       class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-bold text-slate-100 hover:border-[#62d84e]/40 hover:text-[#62d84e] transition-all">
+      {data.cruce.cta}
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+      </svg>
+    </a>
+  </div>
+</section>
+
+<SaberMasCta />
+
+<style>
+  .font-sn { font-family: 'Poppins', 'Geist', system-ui, sans-serif; }
+  /* Oculta el marcador por defecto del <details> en Safari */
+  summary::-webkit-details-marker { display: none; }
+</style>

@@ -1,0 +1,12 @@
+---
+// Landing SEO para "desarrollo de páginas web en Chile" y variantes.
+import Layout from '../layouts/Layout.astro';
+import ServicioLanding from '../components/ServicioLanding.astro';
+import { landings } from '../data/landings';
+
+const data = landings['paginas-web'];
+---
+
+<Layout title={data.seoTitle} description={data.seoDescription}>
+  <ServicioLanding data={data} />
+</Layout>

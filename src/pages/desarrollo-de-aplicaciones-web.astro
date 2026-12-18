@@ -1,0 +1,12 @@
+---
+// Landing SEO para "desarrollo de aplicaciones web a medida en Chile" y variantes.
+import Layout from '../layouts/Layout.astro';
+import ServicioLanding from '../components/ServicioLanding.astro';
+import { landings } from '../data/landings';
+
+const data = landings['aplicaciones-web'];
+---
+
+<Layout title={data.seoTitle} description={data.seoDescription}>
+  <ServicioLanding data={data} />
+</Layout>

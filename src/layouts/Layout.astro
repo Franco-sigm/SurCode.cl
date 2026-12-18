@@ -20,10 +20,19 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://surcode.
 
 // Oculta el botón flotante de contacto cuando ya estamos en la página de contacto
 const isContactPage = Astro.url.pathname.replace(/\/$/, '') === '/contacto';
+
+// ─── Meta Pixel (Meta Ads) ──────────────────────────────────────────────────
+// Pega aquí el ID de 15-16 dígitos que te da el Administrador de eventos de Meta
+// (business.facebook.com → Administrador de eventos → tu pixel).
+// Mientras esté vacío, el pixel NO se carga (no se envía nada a Meta).
+const META_PIXEL_ID = "";
 ---
 
 <!doctype html>
-<html lang="es" class="scroll-smooth">
+<!-- El desplazamiento lo controla Lenis (ver script al final del body). No poner
+     aquí la utilidad de scroll suave de Tailwind: las dos se pelean y los clics
+     en enlaces ancla pierden la inercia. -->
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -48,7 +57,8 @@ const isContactPage = Astro.url.pathname.replace(/\/$/, '') === '/contacto';
     <link rel="canonical" href={canonicalURL} />
     <meta name="robots" content="index, follow" />
     <meta name="geo.region" content="CL" />
-    <meta name="geo.placename" content="Santiago, Chile" />
+    <meta name="geo.placename" content="Chile" />
+    <meta name="coverage" content="Chile" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
@@ -65,23 +75,42 @@ const isContactPage = Astro.url.pathname.replace(/\/$/, '') === '/contacto';
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
+        "@type": "Organization",
+        "@id": "https://surcode.cl/#organizacion",
         "name": "SurCode",
-        "alternateName": "SurCode Chile — Desarrollo de páginas web y aplicaciones",
-        "slogan": "Desarrollo de software",
-        "description": "Fábrica de software en Chile: desarrollo de páginas web, aplicaciones y software a medida, automatización con IA y cumplimiento de la Ley 21.719 de protección de datos.",
+        "alternateName": "SurCode — Desarrollo de software en Chile",
+        "slogan": "Software a medida para llevar tu negocio al siguiente nivel",
+        "description": "Empresa chilena de desarrollo de software: páginas web, aplicaciones y sistemas a medida, automatización con IA y cumplimiento de la Ley 21.719. Trabajo 100% remoto para clientes de todo Chile.",
         "image": "https://surcode.cl/og-image.jpg",
-        "logo": "https://surcode.cl/android-chrome-512x512.png",
-        "@id": "https://surcode.cl",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://surcode.cl/android-chrome-512x512.png",
+          "width": 512,
+          "height": 512
+        },
         "url": "https://surcode.cl",
         "telephone": "+56958100428",
-        "priceRange": "$$",
-        "areaServed": {
-          "@type": "Country",
-          "name": "Chile"
+        "foundingLocation": { "@type": "Country", "name": "Chile" },
+        "areaServed": [
+          { "@type": "Country", "name": "Chile" },
+          { "@type": "AdministrativeArea", "name": "Región Metropolitana" },
+          { "@type": "AdministrativeArea", "name": "Región de Valparaíso" },
+          { "@type": "AdministrativeArea", "name": "Región del Biobío" },
+          { "@type": "AdministrativeArea", "name": "Región de La Araucanía" },
+          { "@type": "AdministrativeArea", "name": "Región de Los Lagos" },
+          { "@type": "AdministrativeArea", "name": "Región de Coquimbo" },
+          { "@type": "AdministrativeArea", "name": "Región del Maule" },
+          { "@type": "AdministrativeArea", "name": "Región de Antofagasta" }
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+56958100428",
+          "contactType": "ventas",
+          "areaServed": "CL",
+          "availableLanguage": ["es"]
         },
         "knowsAbout": [
-          "Desarrollo de páginas web",
+          "Desarrollo de páginas web en Chile",
           "Desarrollo de aplicaciones web y móviles",
           "Desarrollo de software a medida",
           "Automatización con inteligencia artificial",
@@ -97,15 +126,17 @@ const isContactPage = Astro.url.pathname.replace(/\/$/, '') === '/contacto';
               "itemOffered": {
                 "@type": "Service",
                 "name": "Desarrollo de páginas web en Chile",
-                "description": "Páginas web profesionales, landing pages y sitios corporativos rápidos y optimizados para Google."
+                "description": "Páginas web profesionales, landing pages y sitios corporativos rápidos y optimizados para Google.",
+                "areaServed": { "@type": "Country", "name": "Chile" }
               }
             },
             {
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Desarrollo de aplicaciones en Chile",
-                "description": "Aplicaciones web y móviles a medida: sistemas de gestión, portales y plataformas para empresas."
+                "name": "Desarrollo de aplicaciones web a medida en Chile",
+                "description": "Aplicaciones web y móviles a medida: sistemas de gestión, portales y plataformas para empresas.",
+                "areaServed": { "@type": "Country", "name": "Chile" }
               }
             },
             {
@@ -113,42 +144,20 @@ const isContactPage = Astro.url.pathname.replace(/\/$/, '') === '/contacto';
               "itemOffered": {
                 "@type": "Service",
                 "name": "Software a medida y automatización con IA",
-                "description": "Automatización de procesos e integraciones con inteligencia artificial controlada."
+                "description": "Automatización de procesos e integraciones con inteligencia artificial controlada.",
+                "areaServed": { "@type": "Country", "name": "Chile" }
               }
             },
             {
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Cumplimiento Ley 21.719",
-                "description": "Software y asesoría para cumplir la Ley de Protección de Datos Personales de Chile."
+                "name": "Cumplimiento de la Ley 21.719",
+                "description": "Software y acompañamiento técnico para cumplir la Ley de Protección de Datos Personales de Chile.",
+                "areaServed": { "@type": "Country", "name": "Chile" }
               }
             }
           ]
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Santiago",
-          "addressCountry": "CL"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": -33.4489,
-          "longitude": -70.6693
-        },
-        "openingHoursSpecification": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-            "Sunday"
-          ],
-          "opens": "08:00",
-          "closes": "23:00"
         },
         "sameAs": [
           "https://wa.me/56958100428"
@@ -186,21 +195,29 @@ const isContactPage = Astro.url.pathname.replace(/\/$/, '') === '/contacto';
 
     <script>
       import Lenis from 'lenis';
+      // Obligatorio: sin este CSS Lenis mide mal el alto de la página.
+      import 'lenis/dist/lenis.css';
 
-      const lenis = new Lenis({
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        direction: 'vertical',
-        gestureDirection: 'vertical',
-        smooth: true,
-      });
+      // Si el sistema pide menos movimiento, no se instancia y queda el scroll nativo.
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      function raf(time: number) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
+      if (!reduce) {
+        new Lenis({
+          // lerp controla la inercia: mientras más bajo, más largo el deslizamiento.
+          // 0.08 da el arrastre suave; subirlo a 0.12 lo hace más seco y directo.
+          lerp: 0.08,
+          smoothWheel: true,
+          wheelMultiplier: 1,
+          touchMultiplier: 1.6,
+          orientation: 'vertical',
+          gestureOrientation: 'vertical',
+          // Los clics en anclas (#precios, #soluciones, #preguntas) pasan por la
+          // misma inercia. El offset deja aire para que el navbar fijo no tape el título.
+          anchors: { offset: -96 },
+          // Lenis corre su propio requestAnimationFrame.
+          autoRaf: true,
+        });
       }
-
-      requestAnimationFrame(raf);
     </script>
   </body>
 </html>

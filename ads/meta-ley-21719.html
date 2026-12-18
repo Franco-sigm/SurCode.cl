@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>SurCode · Meta Ads Ley 21.719 · 1080x1350</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#04101f;
+    --green:#62d84e;
+    --green-lt:#84ef67;
+    --violet:#7c3aed;
+    --violet-lt:#a78bfa;
+    --violet-deep:#1b1147;
+    --slate-300:#cbd5e1;
+    --slate-400:#94a3b8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:#1a1a1a;
+    display:flex;align-items:flex-start;justify-content:center;
+    padding:40px;font-family:'Poppins',system-ui,sans-serif;
+  }
+
+  .ad{
+    position:relative;
+    width:1080px;height:1350px;
+    overflow:hidden;
+    background:var(--navy-900);
+    flex:none;
+  }
+
+  /* Fondo: navy de marca virando a violeta, el acento que ya usa la sección
+     de Ley 21.719 en el sitio. Distingue este anuncio del de software a medida
+     sin salirse del sistema visual. */
+  .glow-violet{
+    position:absolute;right:-20%;bottom:-14%;
+    width:1150px;height:1150px;border-radius:50%;
+    background:radial-gradient(circle,rgba(124,58,237,.85) 0%,rgba(58,29,122,.45) 45%,transparent 72%);
+  }
+  .glow-deep{
+    position:absolute;left:-25%;top:-18%;
+    width:900px;height:900px;border-radius:50%;
+    background:radial-gradient(circle,rgba(27,17,71,.9) 0%,transparent 70%);
+  }
+  /* Anillos concéntricos: el mismo patrón del componente Ley21719.astro */
+  .rings{
+    position:absolute;right:-180px;bottom:-120px;
+    width:1000px;height:1000px;opacity:.16;
+    background-image:repeating-radial-gradient(circle at center,transparent 0,transparent 46px,var(--violet-lt) 47px,var(--violet-lt) 49px);
+    mask-image:radial-gradient(circle at center,#000 30%,transparent 72%);
+    -webkit-mask-image:radial-gradient(circle at center,#000 30%,transparent 72%);
+  }
+
+  /* Espacio libre a la derecha por si luego quieres montar un recorte en Canva */
+  .persona{
+    position:absolute;right:-30px;bottom:150px;
+    height:680px;width:auto;object-fit:contain;
+    mask-image:linear-gradient(to bottom,#000 0%,#000 74%,transparent 99%);
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 74%,transparent 99%);
+    filter:drop-shadow(-24px 18px 42px rgba(0,0,0,.55));
+  }
+
+  .content{position:absolute;inset:0;padding:78px 78px 0;display:flex;flex-direction:column}
+
+  .brand{display:flex;align-items:center;gap:18px}
+  .brand img{width:78px;height:78px;object-fit:contain}
+  .brand .name{font-size:40px;font-weight:700;color:#fff;letter-spacing:-.5px}
+
+  /* Eyebrow sobrio: sin píldora, sin ámbar, sin alarma. */
+  .eyebrow{
+    margin-top:118px;
+    font-size:21px;font-weight:600;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--violet-lt);
+  }
+
+  h1{
+    margin-top:24px;max-width:640px;
+    font-size:70px;line-height:1.08;font-weight:800;
+    color:#fff;letter-spacing:-1.8px;
+  }
+  h1 em{font-style:normal;color:var(--green)}
+  h1 .nb{white-space:nowrap}
+
+  .sub{
+    margin-top:30px;max-width:530px;
+    font-size:28px;line-height:1.45;font-weight:400;color:var(--slate-300);
+  }
+  .sub strong{color:#fff;font-weight:600}
+
+  .checks{
+    position:absolute;left:78px;bottom:326px;
+    display:flex;flex-direction:column;gap:20px;
+  }
+  .check{display:flex;align-items:center;gap:16px;font-size:28px;font-weight:500;color:#fff}
+  .check .dot{
+    width:34px;height:34px;border-radius:50%;flex:none;
+    background:rgba(98,216,78,.14);border:1.5px solid rgba(98,216,78,.5);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--green);font-size:18px;font-weight:800;line-height:1;
+  }
+
+  /* El plazo se comunica como dato, no como cuenta regresiva alarmista. */
+  .plazo{
+    position:absolute;left:78px;bottom:214px;
+    font-size:23px;font-weight:500;color:var(--slate-400);
+  }
+  .plazo b{color:#fff;font-weight:600}
+
+  .cta{
+    position:absolute;left:0;right:0;bottom:0;height:150px;
+    background:linear-gradient(90deg,var(--green) 0%,var(--green-lt) 100%);
+    display:flex;align-items:center;justify-content:center;
+    padding:0 60px;
+  }
+  .cta .label{
+    display:flex;align-items:center;gap:24px;
+    font-size:44px;font-weight:800;color:var(--navy-900);letter-spacing:-.8px;
+  }
+  .cta .wa{
+    width:62px;height:62px;border-radius:50%;flex:none;
+    background:var(--navy-900);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cta .wa svg{width:36px;height:36px;fill:var(--green)}
+</style>
+</head>
+<body>
+
+<div class="ad" id="ad">
+  <div class="glow-deep"></div>
+  <div class="glow-violet"></div>
+  <div class="rings"></div>
+
+  <img class="persona" id="persona" src="persona-ley.png" alt="" onerror="this.style.display='none'">
+
+  <div class="content">
+    <div class="brand">
+      <img src="../public/brand/surcode-emblem.webp" alt="">
+      <span class="name">SurCode</span>
+    </div>
+
+    <p class="eyebrow">Protección de datos · Chile</p>
+
+    <h1>Cumple la <span class="nb">Ley 21.719</span> sin frenar <em>tu negocio</em>.</h1>
+
+    <p class="sub">¿Guardas nombres, RUT o correos de tus clientes? <strong>La ley te aplica</strong>, sin importar el tamaño de tu empresa.</p>
+  </div>
+
+  <div class="checks">
+    <div class="check"><span class="dot">✓</span> Diagnóstico de cumplimiento</div>
+    <div class="check"><span class="dot">✓</span> Políticas y consentimientos</div>
+    <div class="check"><span class="dot">✓</span> Registro de tratamiento de datos</div>
+  </div>
+
+  <p class="plazo">Plazo para estar en regla: <b>1 de diciembre de 2026</b></p>
+
+  <div class="cta">
+    <span class="label">
+      <span class="wa">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </span>
+      DIAGNÓSTICO GRATIS
+    </span>
+  </div>
+</div>
+
+</body>
+</html>

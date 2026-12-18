@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>SurCode · Meta Ads 1080x1350</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#04101f;
+    --navy-800:#06203f;
+    --navy-600:#0a4d8f;
+    --green:#62d84e;
+    --green-lt:#84ef67;
+    --green-dk:#2f7d1f;
+    --slate-300:#cbd5e1;
+    --slate-400:#94a3b8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:#1a1a1a;
+    display:flex;align-items:flex-start;justify-content:center;
+    padding:40px;font-family:'Poppins',system-ui,sans-serif;
+  }
+
+  /* ── Lienzo 4:5 · el formato que más pantalla ocupa en el feed móvil ── */
+  .ad{
+    position:relative;
+    width:1080px;height:1350px;
+    overflow:hidden;
+    background:var(--navy-900);
+    flex:none;
+  }
+
+  /* Capas de fondo: replican el degradado del hero del sitio */
+  .glow-blue{
+    position:absolute;right:-18%;bottom:-12%;
+    width:1100px;height:1100px;border-radius:50%;
+    background:radial-gradient(circle,rgba(10,77,143,.75) 0%,rgba(6,32,63,.35) 45%,transparent 70%);
+  }
+  .glow-green{
+    position:absolute;left:-22%;top:-16%;
+    width:820px;height:820px;border-radius:50%;
+    background:radial-gradient(circle,rgba(98,216,78,.14) 0%,transparent 68%);
+  }
+  .grid{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(148,163,184,.055) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(148,163,184,.055) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:linear-gradient(160deg,#000 0%,transparent 62%);
+    -webkit-mask-image:linear-gradient(160deg,#000 0%,transparent 62%);
+  }
+
+  /* ── Persona recortada, anclada abajo-derecha y fundida al fondo ── */
+  .persona{
+    position:absolute;right:-30px;bottom:132px;
+    height:720px;width:auto;
+    object-fit:contain;object-position:bottom right;
+    /* el degradado evita el efecto "pegado": la funde hacia la barra CTA */
+    mask-image:linear-gradient(to bottom,#000 0%,#000 74%,transparent 99%);
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 74%,transparent 99%);
+    filter:drop-shadow(-24px 18px 42px rgba(0,0,0,.55));
+  }
+  /* Placeholder visible sólo si no existe persona.png */
+  .persona-ph{
+    position:absolute;right:60px;bottom:190px;
+    width:380px;height:520px;border-radius:24px;
+    border:2px dashed rgba(148,163,184,.35);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    color:var(--slate-400);font-size:19px;line-height:1.6;padding:28px;
+  }
+
+  /* ── Contenido ── */
+  .content{position:absolute;inset:0;padding:78px 78px 0;display:flex;flex-direction:column}
+
+  .brand{display:flex;align-items:center;gap:18px}
+  .brand img{width:78px;height:78px;object-fit:contain}
+  .brand .name{font-size:40px;font-weight:700;color:#fff;letter-spacing:-.5px}
+
+  .eyebrow{
+    margin-top:118px;
+    font-size:21px;font-weight:600;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--slate-400);
+  }
+
+  h1{
+    margin-top:24px;
+    max-width:600px;
+    font-size:70px;line-height:1.08;font-weight:800;
+    color:#fff;letter-spacing:-1.8px;
+  }
+  h1 em{font-style:normal;color:var(--green);white-space:nowrap}
+
+  .sub{
+    margin-top:30px;max-width:500px;
+    font-size:28px;line-height:1.45;font-weight:400;color:var(--slate-300);
+  }
+  .sub strong{color:#fff;font-weight:600}
+
+  /* Tres pruebas cortas — dan concreción sin saturar de texto */
+  .checks{
+    position:absolute;left:78px;bottom:236px;
+    display:flex;flex-direction:column;gap:20px;
+  }
+  .check{display:flex;align-items:center;gap:16px;font-size:28px;font-weight:500;color:#fff}
+  .check .dot{
+    width:34px;height:34px;border-radius:50%;flex:none;
+    background:rgba(98,216,78,.14);border:1.5px solid rgba(98,216,78,.5);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--green);font-size:18px;font-weight:800;line-height:1;
+  }
+
+  /* ── Barra CTA: el elemento que debe gritar más fuerte ── */
+  .cta{
+    position:absolute;left:0;right:0;bottom:0;height:150px;
+    background:linear-gradient(90deg,var(--green) 0%,var(--green-lt) 100%);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 78px;
+  }
+  .cta .label{
+    display:flex;align-items:center;gap:22px;
+    font-size:44px;font-weight:800;color:var(--navy-900);letter-spacing:-.6px;
+  }
+  .cta .arrow{
+    width:56px;height:56px;border-radius:50%;
+    background:var(--navy-900);color:var(--green);
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;font-weight:700;line-height:1;padding-bottom:3px;
+  }
+  .cta .url{font-size:32px;font-weight:600;color:rgba(4,16,31,.72)}
+</style>
+</head>
+<body>
+
+<div class="ad" id="ad">
+  <div class="glow-blue"></div>
+  <div class="glow-green"></div>
+  <div class="grid"></div>
+
+  <!-- La persona se monta encima en Canva; aquí sólo se genera la base. -->
+  <img class="persona" id="persona" src="persona.png" alt=""
+       onerror="this.style.display='none'">
+
+  <div class="content">
+    <div class="brand">
+      <img src="../public/brand/surcode-emblem.webp" alt="">
+      <span class="name">SurCode</span>
+    </div>
+
+    <p class="eyebrow">Desarrollo de software a medida</p>
+
+    <h1>El sistema que tu empresa <em>necesita</em>.</h1>
+
+    <p class="sub">Cotización <strong>sin costo ni compromiso</strong>. Te decimos qué necesitas y cuánto cuesta.</p>
+  </div>
+
+  <div class="checks">
+    <div class="check"><span class="dot">✓</span> Sistemas de gestión</div>
+    <div class="check"><span class="dot">✓</span> Aplicaciones web</div>
+    <div class="check"><span class="dot">✓</span> Páginas web corporativas</div>
+  </div>
+
+  <div class="cta">
+    <span class="label"><span class="arrow">→</span> COTIZA GRATIS</span>
+    <span class="url">surcode.cl</span>
+  </div>
+</div>
+
+</body>
+</html>

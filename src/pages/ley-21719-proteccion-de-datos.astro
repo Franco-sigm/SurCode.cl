@@ -1,0 +1,15 @@
+---
+// Landing SEO para "ley 21719", "ley de protección de datos chile" y variantes.
+// A diferencia de las otras landings, esta ataca búsquedas informacionales: el
+// visitante llega buscando entender la ley, no contratando. Por eso el contenido
+// responde primero y vende después.
+import Layout from '../layouts/Layout.astro';
+import ServicioLanding from '../components/ServicioLanding.astro';
+import { landings } from '../data/landings';
+
+const data = landings['ley-21719'];
+---
+
+<Layout title={data.seoTitle} description={data.seoDescription}>
+  <ServicioLanding data={data} />
+</Layout>

@@ -1,0 +1,250 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SaberMasCta from '../../components/SaberMasCta.astro';
+import { rubros } from '../../data/rubros';
+
+// Genera una página estática por cada rubro definido en src/data/rubros.ts
+export function getStaticPaths() {
+  return rubros.map((r) => ({
+    params: { slug: r.slug },
+    props: { r },
+  }));
+}
+
+const { r } = Astro.props;
+const otros = rubros.filter((o) => o.slug !== r.slug);
+const ofertas = [r.web, r.sistema];
+
+const url = `https://surcode.cl/rubros/${r.slug}`;
+
+// Breadcrumb: le da a Google la ruta Inicio > Rubros > este rubro, que es lo que
+// muestra bajo el título en los resultados en vez de la URL cruda.
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://surcode.cl" },
+    { "@type": "ListItem", "position": 2, "name": "Rubros", "item": "https://surcode.cl/#rubros" },
+    { "@type": "ListItem", "position": 3, "name": r.short, "item": url },
+  ],
+};
+
+// FAQPage: sólo si el rubro trae preguntas propias. Son las que capturan las
+// búsquedas largas del tipo "cuánto cuesta una página web para <rubro>".
+const faqSchema = r.faq && r.faq.length
+  ? {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": r.faq.map((f) => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": { "@type": "Answer", "text": f.a },
+      })),
+    }
+  : null;
+---
+
+<Layout title={r.seoTitle} description={r.seoDescription}>
+  <!-- JSON-LD: las dos ofertas del rubro para rich results -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "serviceType": `Páginas web y software a medida para ${r.name}`,
+    "provider": { "@type": "Organization", "name": "SurCode", "url": "https://surcode.cl" },
+    "areaServed": { "@type": "Country", "name": "Chile" },
+    "description": r.seoDescription,
+    "url": `https://surcode.cl/rubros/${r.slug}`,
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": `Soluciones para ${r.name}`,
+      "itemListElement": ofertas.map((o) => ({
+        "@type": "Offer",
+        "itemOffered": { "@type": "Service", "name": `${o.title} para ${r.name}`, "description": o.desc }
+      }))
+    }
+  })} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+
+  <!-- Hero del rubro -->
+  <section class="relative pt-36 pb-16 overflow-hidden bg-gradient-to-br from-[#04101f] via-[#06203f] to-[#0a4d8f]">
+    <div class="absolute inset-0 z-0 pointer-events-none">
+      <div class="absolute top-1/4 right-0 w-[600px] h-[450px] bg-cyan-500/20 rounded-full blur-[160px]"></div>
+      <div class="absolute -bottom-10 left-0 w-[500px] h-[400px] bg-[#2bbf4f]/12 rounded-full blur-[160px]"></div>
+      <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-[#0a0f1d]"></div>
+    </div>
+    <div class="max-w-4xl mx-auto px-6 relative z-10">
+      <nav class="flex items-center gap-2 text-sm text-slate-400 mb-6" aria-label="Ruta de navegación">
+        <a href="/" class="hover:text-[#62d84e] transition-colors">Inicio</a>
+        <span class="text-slate-600">/</span>
+        <a href="/#rubros" class="hover:text-[#62d84e] transition-colors">Rubros</a>
+        <span class="text-slate-600">/</span>
+        <span class="text-slate-200">{r.short}</span>
+      </nav>
+      <span class="inline-block text-[11px] font-bold uppercase tracking-[0.3em] text-[#62d84e] mb-5">Rubros</span>
+      <h1 class="font-sn text-4xl md:text-5xl lg:text-6xl font-extrabold -tracking-[0.02em] text-white leading-[1.03] mb-5">
+        {r.name}
+      </h1>
+      <p class="font-sn text-xl md:text-2xl font-bold text-[#84ef67] mb-6">{r.tagline}</p>
+      <p class="text-slate-200/90 text-lg leading-relaxed max-w-2xl mb-9">{r.intro}</p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="/contacto"
+           class="inline-flex items-center justify-center px-8 h-14 rounded-full bg-[#62d84e] text-[#04101f] font-bold text-sm transition-all hover:bg-[#74e85f] hover:scale-105 shadow-[0_10px_40px_rgba(98,216,78,0.35)]">
+          Solicitar diagnóstico gratis
+        </a>
+        <a href="#soluciones"
+           class="inline-flex items-center justify-center px-8 h-14 rounded-full border-2 border-[#62d84e] text-white font-bold text-sm transition-all hover:bg-[#62d84e]/10">
+          Ver qué podemos hacer
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Desafíos del rubro -->
+  <section class="relative py-20 bg-[#0a0f1d]">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="max-w-2xl mb-12">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-[0.3em] text-[#3b9eff] mb-4">El contexto</span>
+        <h2 class="font-sn text-2xl md:text-3xl font-extrabold -tracking-[0.02em] text-white leading-tight">
+          Dónde se traba hoy este tipo de negocio
+        </h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5">
+        {r.challenges.map((c, i) => (
+          <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+            <span class="font-sn text-2xl font-extrabold text-[#62d84e]/40">0{i + 1}</span>
+            <p class="text-slate-300 text-sm leading-relaxed mt-3">{c}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Las dos ofertas: página web y sistema a medida -->
+  <section id="soluciones" class="relative py-20 overflow-hidden scroll-mt-24"
+           style="background: linear-gradient(180deg, #0a0f1d 0%, #0a1626 50%, #0a0f1d 100%);">
+    <div class="absolute inset-0 z-0 pointer-events-none">
+      <div class="absolute -bottom-32 right-0 w-[600px] h-[500px] bg-[#2bbf4f]/10 rounded-full blur-[170px]"></div>
+    </div>
+    <div class="max-w-5xl mx-auto px-6 relative z-10">
+      <div class="max-w-2xl mb-12">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-[0.3em] text-[#62d84e] mb-4">Cómo aportamos</span>
+        <h2 class="font-sn text-2xl md:text-3xl font-extrabold -tracking-[0.02em] text-white leading-tight mb-4">
+          Dos caminos, según en qué esté tu negocio
+        </h2>
+        <p class="text-slate-300/90 text-base leading-relaxed">
+          Uno atrae clientes desde fuera; el otro ordena lo que pasa adentro. Se pueden hacer por separado y en el orden que necesites.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        {ofertas.map((o, i) => (
+          <div class={`group relative flex flex-col rounded-3xl border p-7 md:p-8 overflow-hidden transition-all duration-300 ${
+            i === 0
+              ? 'border-white/10 bg-white/[0.03] hover:border-[#3b9eff]/40'
+              : 'border-[#62d84e]/25 bg-[#62d84e]/[0.05] hover:border-[#62d84e]/50'
+          }`}>
+            <div class="flex items-center gap-3 mb-4">
+              <div class={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border ${
+                i === 0 ? 'bg-[#3b9eff]/10 border-[#3b9eff]/25' : 'bg-[#62d84e]/12 border-[#62d84e]/30'
+              }`}>
+                <svg class={`w-[22px] h-[22px] ${i === 0 ? 'text-[#3b9eff]' : 'text-[#62d84e]'}`}
+                     fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                  {i === 0 ? (
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9h18M3 5h18v14H3V5zM6 7h.01M9 7h.01" />
+                  ) : (
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065zM15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  )}
+                </svg>
+              </div>
+              <h3 class="font-sn text-xl md:text-2xl font-extrabold text-white leading-tight">{o.title}</h3>
+            </div>
+
+            <p class="text-slate-300/90 text-sm leading-relaxed mb-6">{o.desc}</p>
+
+            <ul class="space-y-3 flex-1">
+              {o.features.map((f) => (
+                <li class="flex items-start gap-3">
+                  <svg class={`w-[18px] h-[18px] shrink-0 mt-0.5 ${i === 0 ? 'text-[#3b9eff]' : 'text-[#62d84e]'}`}
+                       fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.5l5 5 10-11" />
+                  </svg>
+                  <span class="text-slate-200 text-sm leading-relaxed">{f}</span>
+                </li>
+              ))}
+            </ul>
+
+            <a href={o.href}
+               class="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#62d84e] hover:gap-3 transition-all">
+              {o.cta}
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <!-- Caso de uso concreto -->
+      <div class="mt-10 rounded-3xl border border-white/10 bg-white/[0.03] p-7 md:p-9">
+        <span class="inline-flex items-center gap-2 text-[#84ef67] font-bold text-sm mb-3">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+          Por ejemplo
+        </span>
+        <p class="text-slate-100 text-base md:text-lg leading-relaxed italic">{r.useCase}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas frecuentes del rubro -->
+  {r.faq && r.faq.length > 0 && (
+    <section id="preguntas" class="relative py-20 overflow-hidden scroll-mt-24"
+             style="background: linear-gradient(160deg, #060d18 0%, #08182a 60%, #0a1f31 100%);">
+      <div class="absolute -top-32 -left-24 w-[500px] h-[500px] bg-[#1f6dd0]/12 rounded-full blur-[150px] pointer-events-none"></div>
+      <div class="max-w-3xl mx-auto px-6 relative z-10">
+        <h2 class="font-sn text-2xl md:text-3xl font-extrabold -tracking-[0.02em] text-white leading-tight mb-10">
+          Preguntas frecuentes
+        </h2>
+        <div class="space-y-4">
+          {r.faq.map((f) => (
+            <details class="group rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-7 open:border-[#62d84e]/30 transition-colors">
+              <summary class="flex items-start gap-3 cursor-pointer list-none font-sn text-base md:text-lg font-bold text-white">
+                <span class="text-[#62d84e] shrink-0">—</span>
+                <span class="flex-1">{f.q}</span>
+                <svg class="w-5 h-5 shrink-0 text-slate-400 transition-transform duration-300 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </summary>
+              <p class="text-slate-300/90 text-sm md:text-[15px] leading-relaxed mt-3 pl-7">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Otros rubros -->
+  <section class="relative py-16 bg-[#0a0f1d] border-t border-white/5">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="font-sn text-sm font-bold uppercase tracking-[0.3em] text-slate-500 mb-6">Otros rubros</h2>
+      <div class="flex flex-wrap gap-3">
+        {otros.map((o) => (
+          <a href={`/rubros/${o.slug}`}
+             class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-5 py-2.5 text-sm font-semibold text-slate-200 hover:border-[#62d84e]/40 hover:text-[#62d84e] transition-all">
+            {o.short}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SaberMasCta />
+</Layout>
+
+<style>
+  .font-sn { font-family: 'Poppins', 'Geist', system-ui, sans-serif; }
+  /* Oculta el marcador por defecto del <details> en Safari */
+  summary::-webkit-details-marker { display: none; }
+</style>
